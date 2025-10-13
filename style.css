@@ -1,0 +1,343 @@
+
+* {
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0px;
+    padding: 0px;
+    overflow-x: hidden;
+   
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width:840px;
+    margin: 0 ;
+    padding-right: 10px;
+    background-color: #e9e3d9;
+    position: fixed;
+    margin-top: 0px;
+}
+
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul a {
+    color: #555;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease; 
+}
+
+nav ul a:hover {
+    color: #d6ba1f; 
+}
+
+
+.section {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+
+.hero {
+    background-image: url(portn3.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #a36868;
+    padding: 200px 20px;
+    text-align: center;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.cta-button {
+    display: inline-block;
+    background: #fff;
+    color: #007BFF;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    background-color: #e2e2e2;
+}
+
+
+.education-card {
+     background: linear-gradient(to right,rgb(193, 234, 239), #e8eef0, #d5abc4,rgb(176, 122, 162));
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    transition: transform 0.3s ease;
+    width: 600px;
+    margin-left: 110px;
+    height: 320px;
+    box-shadow: 0 4px 8px rgb(232, 207, 194);
+}
+
+.education-card:hover {
+    transform: scale(1.05); 
+}
+
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: 30px;
+    box-shadow: 4px 5px 7px rgb(238, 206, 189);
+}
+
+.skill-item {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+     background: linear-gradient(to right,rgb(221, 235, 247), #e7e3e6, #bd82a5,rgb(226, 203, 226));
+}
+
+.skill-item:hover {
+    transform: translateY(-10px); 
+    /* box-shadow: 0 8px 16px rgba(0,0,0,0.2); */
+}
+
+.skill-item i {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.project-card {
+     background: linear-gradient(to right,rgb(221, 235, 247), #e7e3e6, #bd82a5,rgb(226, 203, 226));
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgb(232, 207, 194);
+    transition: box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #007BFF;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 20px auto;
+    gap: 15px;
+}
+
+form input, form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: border-color 0.3s ease;
+}
+
+form input:focus, form textarea:focus {
+    outline: none;
+    border-color: #007BFF;
+}
+
+.social-icons {
+    margin-top: 20px;
+}
+
+.social-icons a {
+    font-size: 2rem;
+    color: #010305;
+    margin: 0 10px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: #007BFF;
+    transform: rotate(5deg) scale(1.1);
+}
+
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background: #d7d791;
+    color: #fff;
+}
+
+.typing{
+      font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid black; /* Cursor effect */
+      width: fit-content;
+      text-align: center;
+      margin-left: 90px;
+      animation: typing 2.5s steps(15, end), blink-caret 0.45s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 12ch } /* Adjust based on word length */
+    }
+
+    @keyframes blink-caret {
+      50% { border-color: transparent }
+    }
+
+.education-card a{
+    text-decoration: none;
+    color: #333;
+}
+.education-card img{
+    border-radius: 20px;
+    border: double;
+    /* border: 2px 2px; */
+}
+.education-card img:hover{
+    transform: scale(1.05);
+}
+.skill-item button{
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-radius: 20px;
+    background: linear-gradient(to right,rgb(231, 221, 165),rgb(214, 138, 24));
+}
+.hero-img{
+    clip-path: circle(50%);
+}
+.container h3{
+    color: rgb(212, 130, 29);
+}
+.hero-img img{
+    background-attachment: fixed;
+    
+}
+.chip {
+  display: inline-block;
+  height: 50px;
+  font-size: 16px;
+  line-height: 50px;
+  border-radius: 25px;
+  background-color: #f1f1f1;
+  padding-right: 20px;
+  margin-left: 0px;
+}
+
+.chip img {
+  float: left;
+  margin-left: 0px;
+  margin-right: 5px;
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+}
+.hero{
+    height: 300px;
+}
+ .heartbeat {
+  animation: heartbeat 1.5s infinite;
+} 
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.3);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.3);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav li{
+  animation: fadeDown 3s ease-out forwards;
+  animation-iteration-count: 1;
+}
+.education{
+    background-color: #eff5ce;
+}
+.section{
+    background-color: #eff5ce;
+}
+.input{
+    width:200px;
+}
+#contact{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}

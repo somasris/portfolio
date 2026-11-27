@@ -1,135 +1,669 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Somasri S — Full-Stack Developer & B.Tech IT student at Bannari Amman Institute of Technology. Building AI-powered applications and scalable software solutions." />
+  <meta name="keywords" content="Somasri S, Full-Stack Developer, React, Node.js, Python, AI, BIT, Bannari Amman" />
+  <meta name="author" content="Somasri S" />
+  <meta property="og:title" content="Somasri S — Full-Stack Developer" />
+  <meta property="og:description" content="B.Tech IT student building AI-powered applications and full-stack software solutions." />
+  <meta property="og:type" content="website" />
+  <title>Somasri S — Full-Stack Developer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-   
-    <header>    
-        <nav class="nav">
-            <div class="chip"><img src="mee.jpg" alt="profile">Somasri S</div>
-            <!-- <a href="#" class="logo">My Portfolio</a> -->
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Reach Me</a></li>
+  <!-- ═══ HEADER ═══ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Somasri S — Homepage">
+        <img src="mee.jpg" alt="Somasri S" class="avatar" width="40" height="40">
+        <div class="brand-text">
+          <span class="name">Somasri S</span>
+          <span class="role">Full-Stack Developer</span>
+        </div>
+      </a>
+
+      <button id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation" class="nav-toggle">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══ HERO ═══ -->
+    <section id="home" class="hero" aria-labelledby="home-heading">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="badge">Available for Internships</span></p>
+          <h1 id="home-heading" class="hero-title">Hi, I'm <span class="accent-text">Somasri S</span></h1>
+          <p class="hero-role">Full-Stack Developer · AI-Powered Applications</p>
+          <p class="hero-sub">
+            B.Tech Information Technology student at Bannari Amman Institute of Technology.
+            I build full-stack web applications, mobile apps, and AI-integrated solutions —
+            with a focus on clean architecture, real-world impact, and scalable engineering.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn primary" href="#projects"><i class="fas fa-code-branch"></i> View Projects</a>
+            <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener" download><i class="fas fa-download"></i> Download Resume</a>
+            <a class="btn outline" href="mailto:somasri7300@gmail.com"><i class="fas fa-envelope"></i> Email Me</a>
+          </div>
+          <div class="socials" role="list" aria-label="Social links">
+            <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" aria-label="GitHub" role="listitem" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener" aria-label="LinkedIn" role="listitem" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:somasri7300@gmail.com" aria-label="Email" role="listitem" title="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="Quick profile stats">
+          <img src="mee.jpg" alt="Portrait of Somasri S" class="hero-avatar" width="220" height="220">
+          <div class="quick-stats">
+            <div>
+              <strong><i class="fas fa-graduation-cap"></i> Education</strong>
+              <span>B.Tech Information Technology</span>
+            </div>
+            <div>
+              <strong><i class="fas fa-star"></i> CGPA</strong>
+              <span>8.73</span>
+            </div>
+            <div>
+              <strong><i class="fas fa-map-marker-alt"></i> Location</strong>
+              <span>Tamil Nadu, India</span>
+            </div>
+            <div>
+              <strong><i class="fas fa-briefcase"></i> Status</strong>
+              <span>Open to internships &amp; projects</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ═══ SKILLS ═══ -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <h2 id="skills-heading" class="section-title">Skills &amp; Technologies</h2>
+        <p class="section-sub">Technologies I work with across the full stack.</p>
+
+        <div class="skills-categories">
+
+          <div class="skill-category">
+            <h3 class="skill-cat-title"><i class="fas fa-terminal"></i> Programming</h3>
+            <ul class="skill-tags" aria-label="Programming languages">
+              <li>C</li>
+              <li>C++</li>
+              <li>Python</li>
+              <li>JavaScript</li>
+              <li>TypeScript</li>
             </ul>
-        </nav>
-    </header>
+          </div>
 
-    <section id="home" class="hero">
-        <!-- <div class="hero-img">
-            <img src="mee.jpg" width="200px" height="200px">
-        </div> -->
-            
-        <div class="hero-texth">
-            <h1 class="typing">Hi, I'm Somasri S</h1>
-            <p >A passionate developer with skills in HTML, CSS, and C++.</p>
-            <a href="#projects" class="cta-button">View My Work</a>
-            
+          <div class="skill-category">
+            <h3 class="skill-cat-title"><i class="fas fa-layer-group"></i> Frontend</h3>
+            <ul class="skill-tags" aria-label="Frontend technologies">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>React.js</li>
+              <li>Next.js</li>
+              <li>React Native</li>
+              <li>Tailwind CSS</li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-cat-title"><i class="fas fa-server"></i> Backend</h3>
+            <ul class="skill-tags" aria-label="Backend technologies">
+              <li>Node.js</li>
+              <li>Express.js</li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-cat-title"><i class="fas fa-database"></i> Databases</h3>
+            <ul class="skill-tags" aria-label="Database technologies">
+              <li>MySQL</li>
+              <li>PostgreSQL</li>
+              <li>SQL</li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-cat-title"><i class="fas fa-tools"></i> Tools</h3>
+            <ul class="skill-tags" aria-label="Developer tools">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Postman</li>
+              <li>Expo</li>
+            </ul>
+          </div>
+
         </div>
-        
+      </div>
     </section>
 
-    <section id="education" class="education">
-        <div class="container">
-            <h2 style="text-align: center; margin-top: 10px;"  class="heartbeat"><br>Education</h2>
-            <div class="education-card">
-                <h3>BTech Information Technology</h3>
-                <p><a href="https://www.bitsathy.ac.in/">Bannari Amman Institue of technology</a></p>
-                <p>2025-2029</p>
-                <img src="bit.jpeg" alt="bit" width="150px" height="150px">
+    <!-- ═══ PROJECTS ═══ -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+        <p class="section-sub">A selection of projects spanning full-stack web, mobile, AI integration, and systems engineering.</p>
+
+        <div class="projects-grid">
+
+          <!-- Project 1 — Business Hotel OS -->
+          <article class="project-card" id="proj-hotel">
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-hotel"></i></div>
+              <div class="project-stack-mini">
+                <span>React Native</span><span>Expo</span><span>Node.js</span><span>PostgreSQL</span>
+              </div>
             </div>
-            <div class="education-card">
-                <h3>Higher secondary-second year</h3>
-                <p><a href="https://shrigangaschool.edu.in/">Shri Ganga Higher Secondary School</a></p>
-                <h4>Percentage:95</h4>
-                <h4>Stream:Mathematics,Physics,Chemistry,Computer Science
-                </h4>
-                <img src="sghss.jpeg" alt="sghss" width="150px" height="100px">
+            <h3 class="project-title">Business Hotel Companion / Hotel OS</h3>
+            <p class="project-desc">
+              A cross-platform hotel management platform combining a guest-facing mobile companion app and
+              a staff-side operating system. Enables real-time room management, service requests, and guest
+              communication within a single integrated ecosystem.
+            </p>
+            <div class="project-contribution">
+              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
+              <span>Designed and built the mobile UI with React Native &amp; Expo, integrated the backend REST API with Express.js, and set up the PostgreSQL schema for room and reservation management.</span>
             </div>
-            <div class="education-card">
-                <h3>Secondary-Tenth Standard</h3>
-                <p><a href="https://shrigangaschool.edu.in/">Shri Ganga Matriculation School</a></p>
-                <h4>Percentage:98</h4>
-                <h4>Stream:Tamil,English,Mathematics,Science,Social</h4>
-                <img src="sgm.jpeg" alt="sgmatric" width="150px" height="100px">
+            <ul class="project-features">
+              <li>Real-time room availability and booking management</li>
+              <li>Guest mobile companion with service request workflows</li>
+              <li>Staff dashboard for operations and notifications</li>
+              <li>Secure authentication and role-based access</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View Business Hotel OS on GitHub">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <span class="project-link-unavailable" title="Live deployment not available">
+                <i class="fas fa-external-link-alt"></i> Demo N/A
+              </span>
             </div>
-        </div>
-    </section>
+          </article>
 
-    <section id="skills" class="section">
-        <div class="container">
-            <h2 class="heartbeat">Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-item">
-                    <i class="fab fa-html5" style="color: rgb(222, 160, 67);"></i><br>
-                    <button><h3>HTML</h3></button>
-                    
-                </div>
-                <div class="skill-item">
-                    <i class="fab fa-css3-alt" style="color: blue;"></i><br>
-                    <button><h3>CSS</h3></button>
-                </div>
-                <div class="skill-item">
-                    <i class="fas fa-cogs" style="color: black;"></i><br>
-                    <button><h3>C++</h3></button>
-                </div>
-                </div>
-        </div>
-    </section>
-
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="heartbeat">Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3>Calculator</h3>
-                    <p>A simple calculator created using HTML and CSS.</p>
-                    <a href="https://github.com/Somasri2506/calculator.html.git" class="project-link">View Project</a>
-                </div>
-                <div class="project-card">
-                    <h3>Travel Website Landing Page</h3>
-                    <p>A responsive landing page for a travel website, built with HTML and CSS.</p>
-                    <a href="https://github.com/Somasri2506/travel-landing.git" class="project-link">View Project</a>
-                </div>
-                </div>
-        </div>
-    </section>
-
-    <section id="contact" class="section">
-        
-            
-         <div class="container" class="con">
-            <h2 class="heartbeat">Reach Me</h2>
-            <p>Feel free to get in touch with me!</p>
-            <form class="input">
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea name="message" placeholder="Your Message" rows="3" required></textarea>
-                <button type="submit" class="cta-button">Send Message</button>
-            </form></div>
-            <div id="container">
-            <div class="social-icons" class="con" style="margin-top: 150px;">
-                <a href="https://www.linkedin.com/in/somasri-sivanandham-013420381?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BDRqxiJS8RO%2BS7k%2FD8pnLVw%3D%3D"><i class="fab fa-linkedin"></i></a><label>LinkedIn</label>
-                <a href="https://github.com/Somasri2506"><i class="fab fa-github"></i></a><label>Github</label>
-                <br><br><i class="fas fa-phone"></i><label> 9876543210</label>
-                <br><br><i class="fas fa-envelope-square"></i><label>somasri7300@gmail.com</label>
+          <!-- Project 2 — REVIVE AI -->
+          <article class="project-card" id="proj-revive">
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-robot"></i></div>
+              <div class="project-stack-mini">
+                <span>Python</span><span>AI/ML</span><span>React</span><span>Node.js</span>
+              </div>
             </div>
-            
-        </div>
-    </section>
-          
-    <footer>
-        <p>&copy; 2025 Somasri S. All Rights Reserved.</p>
-    </footer>
+            <h3 class="project-title">REVIVE AI — FinTech Revenue Recovery Agent</h3>
+            <p class="project-desc">
+              An AI-powered FinTech agent that identifies at-risk revenue streams, predicts churn patterns,
+              and surfaces actionable recovery recommendations. Integrates financial data pipelines with
+              machine learning to automate revenue protection workflows.
+            </p>
+            <div class="project-contribution">
+              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
+              <span>Built the ML prediction pipeline in Python, designed the React dashboard for revenue insights, and connected backend data ingestion with Express.js APIs.</span>
+            </div>
+            <ul class="project-features">
+              <li>AI-driven churn and revenue risk prediction</li>
+              <li>Automated recovery workflow recommendations</li>
+              <li>Financial data pipeline integration</li>
+              <li>Interactive analytics dashboard</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View REVIVE AI on GitHub">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <span class="project-link-unavailable" title="Live deployment not available">
+                <i class="fas fa-external-link-alt"></i> Demo N/A
+              </span>
+            </div>
+          </article>
 
+          <!-- Project 3 — PrivaSight -->
+          <article class="project-card" id="proj-privasight">
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+              <div class="project-stack-mini">
+                <span>Python</span><span>ML</span><span>Privacy</span><span>Healthcare</span>
+              </div>
+            </div>
+            <h3 class="project-title">PrivaSight — Privacy-Preserving Healthcare ML</h3>
+            <p class="project-desc">
+              A privacy-first machine learning framework for healthcare data analysis. Applies
+              differential privacy and federated learning techniques to train models on sensitive
+              patient data without compromising individual privacy.
+            </p>
+            <div class="project-contribution">
+              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
+              <span>Implemented the differential privacy mechanisms in Python, designed the data anonymisation pipeline, and built the model evaluation framework for healthcare datasets.</span>
+            </div>
+            <ul class="project-features">
+              <li>Differential privacy applied to ML training pipelines</li>
+              <li>Federated learning without centralising patient data</li>
+              <li>Healthcare dataset anonymisation and preprocessing</li>
+              <li>Model performance benchmarking with privacy guarantees</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View PrivaSight on GitHub">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <span class="project-link-unavailable" title="Live deployment not available">
+                <i class="fas fa-external-link-alt"></i> Demo N/A
+              </span>
+            </div>
+          </article>
+
+          <!-- Project 4 — QiBR QGate -->
+          <article class="project-card" id="proj-qibr">
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-exchange-alt"></i></div>
+              <div class="project-stack-mini">
+                <span>Python</span><span>TypeScript</span><span>AST Parsing</span><span>Alteryx</span>
+              </div>
+            </div>
+            <h3 class="project-title">QiBR QGate — Alteryx-to-Python Converter</h3>
+            <p class="project-desc">
+              A code translation tool that converts Alteryx workflow definitions into executable Python
+              scripts using abstract syntax tree (AST) analysis. Reduces manual migration effort for
+              data engineering teams transitioning away from Alteryx.
+            </p>
+            <div class="project-contribution">
+              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
+              <span>Built the Alteryx XML parser, designed the AST transformation layer, and implemented Python code generation for core Alteryx tool types.</span>
+            </div>
+            <ul class="project-features">
+              <li>Automated Alteryx workflow XML parsing</li>
+              <li>AST-based code translation engine</li>
+              <li>Python script generation with pandas &amp; numpy equivalents</li>
+              <li>Validation layer for translated code correctness</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View QiBR QGate on GitHub">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <span class="project-link-unavailable" title="Live deployment not available">
+                <i class="fas fa-external-link-alt"></i> Demo N/A
+              </span>
+            </div>
+          </article>
+
+          <!-- Project 5 — AIRE -->
+          <article class="project-card" id="proj-aire">
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-id-card"></i></div>
+              <div class="project-stack-mini">
+                <span>React</span><span>Node.js</span><span>MySQL</span><span>Express.js</span>
+              </div>
+            </div>
+            <h3 class="project-title">AIRE — APAAR ID-Based Student Data Management</h3>
+            <p class="project-desc">
+              A centralised academic data management platform leveraging APAAR (Academic Bank of Credits)
+              IDs for unified student identity. Streamlines enrollment, credit tracking, and inter-institution
+              academic record sharing with government-linked student identifiers.
+            </p>
+            <div class="project-contribution">
+              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
+              <span>Designed the full-stack architecture, built the React frontend for student and admin portals, and implemented the backend API and MySQL schema for APAAR ID integration.</span>
+            </div>
+            <ul class="project-features">
+              <li>APAAR ID-linked student academic record management</li>
+              <li>Credit accumulation tracking across institutions</li>
+              <li>Secure admin and student portal interfaces</li>
+              <li>Bulk enrollment and report generation</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View AIRE on GitHub">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <span class="project-link-unavailable" title="Live deployment not available">
+                <i class="fas fa-external-link-alt"></i> Demo N/A
+              </span>
+            </div>
+          </article>
+
+          <!-- Project 6 — CampusCare -->
+          <article class="project-card" id="proj-campuscare">
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-university"></i></div>
+              <div class="project-stack-mini">
+                <span>React</span><span>Node.js</span><span>PostgreSQL</span><span>Express.js</span>
+              </div>
+            </div>
+            <h3 class="project-title">CampusCare — Campus Service Management Platform</h3>
+            <p class="project-desc">
+              A digital service desk for campus administration, enabling students to raise, track, and
+              resolve service requests across departments — from facilities maintenance to IT support —
+              through a unified web interface.
+            </p>
+            <div class="project-contribution">
+              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
+              <span>Built the full-stack application including the student request portal, admin triage interface, real-time notification system, and PostgreSQL-backed service tracking.</span>
+            </div>
+            <ul class="project-features">
+              <li>Multi-department service request creation and tracking</li>
+              <li>Real-time status notifications and escalation workflows</li>
+              <li>Admin dashboard with analytics and resolution metrics</li>
+              <li>Role-based access for students, staff, and admins</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View CampusCare on GitHub">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <span class="project-link-unavailable" title="Live deployment not available">
+                <i class="fas fa-external-link-alt"></i> Demo N/A
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EXPERIENCE & ACHIEVEMENTS ═══ -->
+    <section id="experience" class="section" aria-labelledby="experience-heading">
+      <div class="container">
+        <h2 id="experience-heading" class="section-title">Experience &amp; Achievements</h2>
+        <p class="section-sub">Hackathons, internships, and technical contributions.</p>
+
+        <div class="experience-grid">
+
+          <article class="exp-card exp-card--achievement">
+            <div class="exp-icon"><i class="fas fa-trophy"></i></div>
+            <div class="exp-body">
+              <div class="exp-meta">
+                <span class="exp-tag tag--hackathon">Hackathon</span>
+              </div>
+              <h3>REVIVE AI — FinTech Revenue Recovery Agent</h3>
+              <p class="exp-org">Hackathon Project</p>
+              <p class="exp-desc">
+                Developed an AI-powered FinTech agent for revenue recovery. The project was selected
+                as a finalist, demonstrating the team's ability to design and prototype production-grade
+                AI applications under competition conditions.
+              </p>
+            </div>
+          </article>
+
+          <article class="exp-card exp-card--achievement">
+            <div class="exp-icon"><i class="fas fa-award"></i></div>
+            <div class="exp-body">
+              <div class="exp-meta">
+                <span class="exp-tag tag--hackathon">Hackathon</span>
+              </div>
+              <h3>PrivaSight — Privacy-Preserving Healthcare ML</h3>
+              <p class="exp-org">Hackathon Project</p>
+              <p class="exp-desc">
+                Built a privacy-preserving machine learning framework for healthcare. Applied differential
+                privacy techniques and federated learning to deliver a technically rigorous solution
+                for real-world healthcare data challenges.
+              </p>
+            </div>
+          </article>
+
+          <article class="exp-card exp-card--achievement">
+            <div class="exp-icon"><i class="fas fa-code"></i></div>
+            <div class="exp-body">
+              <div class="exp-meta">
+                <span class="exp-tag tag--project">Project</span>
+              </div>
+              <h3>QiBR QGate — Alteryx-to-Python Converter</h3>
+              <p class="exp-org">Technical Project</p>
+              <p class="exp-desc">
+                Independently designed and built a code translation engine that converts Alteryx workflows
+                to Python scripts using AST-based transformation, addressing a real data engineering
+                migration problem.
+              </p>
+            </div>
+          </article>
+
+          <article class="exp-card exp-card--achievement">
+            <div class="exp-icon"><i class="fas fa-university"></i></div>
+            <div class="exp-body">
+              <div class="exp-meta">
+                <span class="exp-tag tag--project">Academic Project</span>
+              </div>
+              <h3>AIRE — APAAR ID Student Data Platform</h3>
+              <p class="exp-org">Bannari Amman Institute of Technology</p>
+              <p class="exp-desc">
+                Full-stack academic data management platform built as a comprehensive engineering project,
+                integrating government-linked APAAR student identifiers with an institutional credit
+                tracking system.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EDUCATION ═══ -->
+    <section id="education" class="section" aria-labelledby="education-heading">
+      <div class="container">
+        <h2 id="education-heading" class="section-title">Education</h2>
+        <p class="section-sub">Academic background and qualifications.</p>
+
+        <div class="education-timeline">
+
+          <article class="edu-card edu-card--active">
+            <div class="edu-year">2025 – 2029</div>
+            <div class="edu-body">
+              <div class="edu-logo-wrap">
+                <img src="bit.jpeg" alt="Bannari Amman Institute of Technology logo" class="edu-logo" width="52" height="52" onerror="this.style.display='none'">
+              </div>
+              <div class="edu-info">
+                <h3>B.Tech — Information Technology</h3>
+                <p class="edu-institute">
+                  <a href="https://www.bitsathy.ac.in/" target="_blank" rel="noopener">
+                    Bannari Amman Institute of Technology
+                  </a>
+                </p>
+                <p class="edu-detail">
+                  <span class="edu-badge"><i class="fas fa-star"></i> CGPA: 8.73</span>
+                  <span class="edu-badge"><i class="fas fa-map-marker-alt"></i> Sathyamangalam, Tamil Nadu</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="edu-card">
+            <div class="edu-year">2024 – 2025</div>
+            <div class="edu-body">
+              <div class="edu-logo-wrap">
+                <img src="sghss.jpeg" alt="Shri Ganga Higher Secondary School logo" class="edu-logo" width="52" height="52" onerror="this.style.display='none'">
+              </div>
+              <div class="edu-info">
+                <h3>Higher Secondary — 12th</h3>
+                <p class="edu-institute">Shri Ganga Higher Secondary School</p>
+                <p class="edu-detail">
+                  <span class="edu-badge"><i class="fas fa-percent"></i> 95%</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="edu-card">
+            <div class="edu-year">2022 – 2023</div>
+            <div class="edu-body">
+              <div class="edu-logo-wrap">
+                <img src="sgm.jpeg" alt="Shri Ganga Matriculation School logo" class="edu-logo" width="52" height="52" onerror="this.style.display='none'">
+              </div>
+              <div class="edu-info">
+                <h3>Secondary — 10th</h3>
+                <p class="edu-institute">Shri Ganga Matriculation School</p>
+                <p class="edu-detail">
+                  <span class="edu-badge"><i class="fas fa-percent"></i> 98%</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 id="contact-heading" class="section-title">Get In Touch</h2>
+        <p class="section-sub">Open to internship opportunities, collaborations, and project discussions.</p>
+
+        <div class="contact-grid">
+          <div class="contact-links-block">
+            <a class="contact-item" href="mailto:somasri7300@gmail.com" aria-label="Send email to Somasri">
+              <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+              <div>
+                <strong>Email</strong>
+                <span>somasri7300@gmail.com</span>
+              </div>
+            </a>
+            <a class="contact-item" href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener" aria-label="Somasri on LinkedIn">
+              <span class="contact-icon"><i class="fab fa-linkedin"></i></span>
+              <div>
+                <strong>LinkedIn</strong>
+                <span>linkedin.com/in/somasris</span>
+              </div>
+            </a>
+            <a class="contact-item" href="https://github.com/Somasri2506" target="_blank" rel="noopener" aria-label="Somasri on GitHub">
+              <span class="contact-icon"><i class="fab fa-github"></i></span>
+              <div>
+                <strong>GitHub</strong>
+                <span>github.com/Somasri2506</span>
+              </div>
+            </a>
+            <a class="contact-item" href="tel:+917667670807" aria-label="Call Somasri">
+              <span class="contact-icon"><i class="fas fa-phone"></i></span>
+              <div>
+                <strong>Phone</strong>
+                <span>+91 76676 70807</span>
+              </div>
+            </a>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="your@email.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about the opportunity or project..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+              <a class="btn ghost" href="mailto:somasri7300@gmail.com"><i class="fas fa-envelope"></i> Email Directly</a>
+            </div>
+            <p class="form-note" id="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        &copy; 2026 Somasri S &mdash; Built with HTML, CSS &amp; JavaScript
+        &nbsp;·&nbsp;
+        <a href="https://github.com/Somasri2506" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+      <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Nav toggle ── */
+    const navToggle = document.getElementById('nav-toggle');
+    const primaryNav = document.getElementById('primary-nav');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      primaryNav.classList.toggle('open');
+    });
+
+    /* Close nav when a link is clicked (mobile) */
+    primaryNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        primaryNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ── Active nav highlight on scroll ── */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.primary-nav a[href^="#"]');
+    function setActiveNav() {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }
+    window.addEventListener('scroll', setActiveNav, { passive: true });
+    setActiveNav();
+
+    /* ── Scroll-reveal animation ── */
+    const revealEls = document.querySelectorAll('.project-card, .exp-card, .edu-card, .skill-category, .contact-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ── Contact form handler ── */
+    const form = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+        if (!name || !email || !message) {
+          formStatus.textContent = 'Please fill in all fields.';
+          formStatus.className = 'form-note error';
+          return;
+        }
+        /* Fallback: open mailto with prefilled content */
+        const subject = encodeURIComponent('Portfolio Enquiry from ' + name);
+        const body = encodeURIComponent('From: ' + name + '\nEmail: ' + email + '\n\n' + message);
+        window.location.href = 'mailto:somasri7300@gmail.com?subject=' + subject + '&body=' + body;
+        formStatus.textContent = 'Opening your email client…';
+        formStatus.className = 'form-note success';
+      });
+    }
+
+    /* ── Header scroll shadow ── */
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  </script>
 </body>
 </html>

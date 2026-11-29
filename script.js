@@ -76,8 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
-  /* ── 3. Consistent Staggered Scroll Reveals ── */
-  const revealEls = document.querySelectorAll('.reveal');
+  /* ── 3. Consistent Staggered Scroll Reveals & Education Timeline ── */
+  const revealEls = document.querySelectorAll('.reveal, .edu-timeline');
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach(el => el.classList.add('visible'));
   } else {
@@ -97,6 +97,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
     revealEls.forEach(el => revealObserver.observe(el));
+  }
+
+  /* ── 3b. Subtle 3D Tilt on Achievement Cards (Desktop Fine Pointer) ── */
+  if (!prefersReducedMotion && isFinePointer) {
+    document.querySelectorAll('.award-tilt').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--rx', `${((0.5 - py) * 5).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${((px - 0.5) * 6).toFixed(2)}deg`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
   }
 
   /* ── 4. Flagship FoodFactoryERP Module Preview Tabs ── */

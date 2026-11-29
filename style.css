@@ -1112,10 +1112,26 @@ code, pre { font-family: var(--font-mono); }
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
-  transition: transform var(--t), border-color var(--t);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s var(--ease), border-color var(--t);
 }
 .achievement-card:hover {
-  transform: translateY(-4px);
+  border-color: var(--border-hover);
+}
+.award-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: 0.9rem;
+  transition: transform var(--t), border-color var(--t);
+}
+.achievement-card:hover .award-icon {
+  transform: scale(1.1) rotate(-4deg);
   border-color: var(--border-hover);
 }
 .achievement-head {
@@ -1168,10 +1184,42 @@ code, pre { font-family: var(--font-mono); }
 /* ═══════════════════════════════════════════════════════════════════════
    06. EDUCATION
    ═══════════════════════════════════════════════════════════════════════ */
+.edu-timeline {
+  position: relative;
+  padding-left: 28px;
+}
+.edu-timeline-line {
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), rgba(56, 189, 248, 0.2));
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 0.85s var(--ease);
+}
+.edu-timeline.visible .edu-timeline-line {
+  transform: scaleY(1);
+}
 .edu-grid {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 20px;
+}
+.edu-card {
+  position: relative;
+}
+.edu-card::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 28px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16);
 }
 .edu-card {
   background: var(--surface);

@@ -15,12 +15,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
   <!-- ═══ HEADER ═══ -->
   <header class="site-header" id="top">
@@ -59,6 +61,7 @@
 
     <!-- ═══ 1. HERO (DARK TECH) ═══ -->
     <section id="home" class="hero bg-grid-dark" aria-labelledby="home-heading">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-glow-1" aria-hidden="true"></div>
       <div class="hero-glow-2" aria-hidden="true"></div>
 
@@ -88,10 +91,10 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
+            <a class="btn btn-primary btn-magnetic" href="#projects">
               <i class="fas fa-layer-group" aria-hidden="true"></i> View Projects
             </a>
-            <a class="btn btn-secondary" href="resume.pdf" target="_blank" rel="noopener" download>
+            <a class="btn btn-secondary btn-magnetic" href="resume.pdf" target="_blank" rel="noopener" download>
               <i class="fas fa-download" aria-hidden="true"></i> Download Resume
             </a>
           </div>
@@ -118,16 +121,21 @@
             <i class="fas fa-microchip"></i> TypeScript · Node.js · AI
           </div>
 
-          <div class="workbench-card">
+          <div class="workbench-card tilt-card">
             <div class="workbench-topbar">
               <div class="window-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
-              <span class="workbench-file">engineer.config.ts</span>
+              <div class="wb-mode-bar" role="tablist" aria-label="Workbench view mode">
+                <button class="wb-mode-btn active" data-wb-mode="code" type="button">Code</button>
+                <button class="wb-mode-btn" data-wb-mode="arch" type="button">Arch</button>
+                <button class="wb-mode-btn" data-wb-mode="telemetry" type="button">Systems</button>
+              </div>
               <span class="workbench-badge">ACTIVE</span>
             </div>
 
-            <div class="workbench-code" role="region" aria-label="Developer profile specification">
+            <div class="wb-panel active" id="wb-panel-code">
+              <div class="workbench-code" role="region" aria-label="Developer profile specification">
 <span class="code-line"><span class="c-kw">export const</span> <span class="c-fn">engineer</span> = {</span>
 <span class="code-line">  <span class="c-prop">name</span>: <span class="c-str">"Somasri S"</span>,</span>
 <span class="code-line">  <span class="c-prop">currentRole</span>: <span class="c-str">"AI Intern @ FlyRank AI"</span>,</span>
@@ -140,6 +148,28 @@
 <span class="code-line">  ],</span>
 <span class="code-line">  <span class="c-prop">flagshipSystem</span>: <span class="c-str">"FoodFactoryERP (109 Models)"</span></span>
 <span class="code-line">};</span>
+              </div>
+            </div>
+
+            <div class="wb-panel" id="wb-panel-arch">
+              <div class="wb-arch-diagram">
+                <div class="wb-arch-row">
+                  <div class="wb-node"><i class="devicon-react-original"></i><strong>Client PWA</strong><span>React · Next.js</span></div>
+                  <div class="wb-node"><i class="devicon-nodejs-plain"></i><strong>API Core</strong><span>Node · Express</span></div>
+                  <div class="wb-node"><i class="devicon-postgresql-plain"></i><strong>Data Layer</strong><span>PostgreSQL · Prisma</span></div>
+                </div>
+                <div class="wb-telemetry-item"><span>Offline Sync Engine</span><code>Dexie / IndexedDB ↔ Idempotent API</code></div>
+                <div class="wb-telemetry-item"><span>AI &amp; ML Pipelines</span><code>Python · Differential Privacy · Agents</code></div>
+              </div>
+            </div>
+
+            <div class="wb-panel" id="wb-panel-telemetry">
+              <div class="wb-telemetry-list">
+                <div class="wb-telemetry-item"><span>FoodFactoryERP</span><code>109 Models · 157/157 Tests</code></div>
+                <div class="wb-telemetry-item"><span>CampusCare ITSM</span><code>30 Models · 20 Modules</code></div>
+                <div class="wb-telemetry-item"><span>HackZen 2.0 (CV)</span><code>3rd Place · BIT</code></div>
+                <div class="wb-telemetry-item"><span>TechFest Hackathon</span><code>Winner · CampusCare</code></div>
+              </div>
             </div>
 
             <div class="workbench-footer">
@@ -165,6 +195,24 @@
       </div>
     </section>
 
+    <!-- ═══ KINETIC ENGINEERING MARQUEE ═══ -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item"><span>//</span> Full-Stack Engineering</div>
+        <div class="marquee-item"><span>//</span> Offline-First PWA Architecture</div>
+        <div class="marquee-item"><span>//</span> Applied AI &amp; ML Systems</div>
+        <div class="marquee-item"><span>//</span> PostgreSQL &amp; Prisma ORM</div>
+        <div class="marquee-item"><span>//</span> TypeScript · React · Node.js</div>
+        <div class="marquee-item"><span>//</span> Enterprise ERP Workflows</div>
+        <div class="marquee-item"><span>//</span> Full-Stack Engineering</div>
+        <div class="marquee-item"><span>//</span> Offline-First PWA Architecture</div>
+        <div class="marquee-item"><span>//</span> Applied AI &amp; ML Systems</div>
+        <div class="marquee-item"><span>//</span> PostgreSQL &amp; Prisma ORM</div>
+        <div class="marquee-item"><span>//</span> TypeScript · React · Node.js</div>
+        <div class="marquee-item"><span>//</span> Enterprise ERP Workflows</div>
+      </div>
+    </div>
+
     <!-- ═══ 2. ABOUT (LIGHT EDITORIAL) ═══ -->
     <section id="about" class="section section--light bg-grid-light" aria-labelledby="about-heading">
       <div class="container">
@@ -174,7 +222,7 @@
         </div>
 
         <div class="about-grid">
-          <aside class="about-profile-card reveal">
+          <aside class="about-profile-card tilt-card reveal">
             <div class="about-photo-wrap">
               <img src="mee.jpg" alt="Portrait of Somasri S" width="420" height="440" loading="lazy" />
               <div class="about-photo-tag">
@@ -213,6 +261,23 @@
               Currently working as an <strong>AI Intern at FlyRank AI</strong>, I bring strong fundamentals in TypeScript, React, Node.js, Python, and relational databases to every product I ship.
             </p>
 
+            <div class="mindset-switcher" aria-label="Interactive engineering focus">
+              <div class="mindset-tabs" role="tablist">
+                <button class="mindset-btn active" data-mindset="systems" type="button">01. Systems Architecture</button>
+                <button class="mindset-btn" data-mindset="ai" type="button">02. Applied AI</button>
+                <button class="mindset-btn" data-mindset="offline" type="button">03. Resilient Offline Sync</button>
+              </div>
+              <div class="mindset-panel active" id="mindset-systems">
+                <p>I design strict modular monorepos with Zod validation, Prisma/PostgreSQL transactional integrity, and role-based access control—proven across FoodFactoryERP (109 models) and CampusCare (30 models).</p>
+              </div>
+              <div class="mindset-panel" id="mindset-ai">
+                <p>As an AI Intern @ FlyRank AI and builder of REVIVE AI and PrivaSight, I focus on turning ML pipelines, differential privacy, and agent workflows into usable software products.</p>
+              </div>
+              <div class="mindset-panel" id="mindset-offline">
+                <p>Real-world environments don't always have reliable Wi-Fi. I build user-partitioned IndexedDB queues, idempotency-key replay, and conflict-safe sync engines for uninterrupted field and factory work.</p>
+              </div>
+            </div>
+
             <div class="about-pillars">
               <article class="pillar-card">
                 <div class="pillar-icon"><i class="fas fa-sitemap" aria-hidden="true"></i></div>
@@ -244,6 +309,34 @@
           <p class="section-sub">A cohesive stack across systems programming, modern web and mobile interfaces, backend services, and relational data stores.</p>
         </div>
 
+        <div class="arch-pipeline reveal" aria-label="Interactive full-stack architecture pipeline">
+          <button class="arch-flow-node is-active" data-arch-layer="all" type="button">
+            <i class="fas fa-diagram-project" aria-hidden="true"></i>
+            <strong>Full Stack</strong>
+            <span>All 5 Layers</span>
+          </button>
+          <button class="arch-flow-node" data-arch-layer="frontend" type="button">
+            <i class="devicon-react-original" aria-hidden="true"></i>
+            <strong>Client UI</strong>
+            <span>React · Next · RN</span>
+          </button>
+          <button class="arch-flow-node" data-arch-layer="backend" type="button">
+            <i class="devicon-nodejs-plain" aria-hidden="true"></i>
+            <strong>API Layer</strong>
+            <span>Node · Express</span>
+          </button>
+          <button class="arch-flow-node" data-arch-layer="databases" type="button">
+            <i class="devicon-postgresql-plain" aria-hidden="true"></i>
+            <strong>Data Store</strong>
+            <span>PostgreSQL · MySQL</span>
+          </button>
+          <button class="arch-flow-node" data-arch-layer="tools" type="button">
+            <i class="devicon-git-plain" aria-hidden="true"></i>
+            <strong>Dev Tooling</strong>
+            <span>Git · Postman · Expo</span>
+          </button>
+        </div>
+
         <div class="skills-filter-bar reveal" role="tablist" aria-label="Filter skills by layer">
           <button class="skill-filter-btn active" data-filter="all" type="button">All Layers</button>
           <button class="skill-filter-btn" data-filter="programming" type="button">Programming</button>
@@ -260,11 +353,11 @@
               <span class="skill-cluster-count">05 Languages</span>
             </div>
             <div class="skill-badge-grid">
-              <span class="tech-pill"><i class="fas fa-code" aria-hidden="true"></i> C</span>
-              <span class="tech-pill"><i class="fas fa-cubes" aria-hidden="true"></i> C++</span>
-              <span class="tech-pill"><i class="fab fa-python" aria-hidden="true"></i> Python</span>
-              <span class="tech-pill"><i class="fab fa-js" aria-hidden="true"></i> JavaScript</span>
-              <span class="tech-pill"><i class="fas fa-brackets-curly" aria-hidden="true"></i> TypeScript</span>
+              <span class="tech-pill"><i class="devicon-c-plain" aria-hidden="true"></i> C</span>
+              <span class="tech-pill"><i class="devicon-cplusplus-plain" aria-hidden="true"></i> C++</span>
+              <span class="tech-pill"><i class="devicon-python-plain" aria-hidden="true"></i> Python</span>
+              <span class="tech-pill"><i class="devicon-javascript-plain" aria-hidden="true"></i> JavaScript</span>
+              <span class="tech-pill"><i class="devicon-typescript-plain" aria-hidden="true"></i> TypeScript</span>
             </div>
           </article>
 
@@ -274,12 +367,12 @@
               <span class="skill-cluster-count">06 Technologies</span>
             </div>
             <div class="skill-badge-grid">
-              <span class="tech-pill"><i class="fab fa-html5" aria-hidden="true"></i> HTML</span>
-              <span class="tech-pill"><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS</span>
-              <span class="tech-pill"><i class="fab fa-react" aria-hidden="true"></i> React.js</span>
-              <span class="tech-pill"><i class="fas fa-bolt" aria-hidden="true"></i> Next.js</span>
-              <span class="tech-pill"><i class="fas fa-mobile-screen" aria-hidden="true"></i> React Native</span>
-              <span class="tech-pill"><i class="fas fa-wind" aria-hidden="true"></i> Tailwind CSS</span>
+              <span class="tech-pill"><i class="devicon-html5-plain" aria-hidden="true"></i> HTML</span>
+              <span class="tech-pill"><i class="devicon-css3-plain" aria-hidden="true"></i> CSS</span>
+              <span class="tech-pill"><i class="devicon-react-original" aria-hidden="true"></i> React.js</span>
+              <span class="tech-pill"><i class="devicon-nextjs-plain" aria-hidden="true"></i> Next.js</span>
+              <span class="tech-pill"><i class="devicon-react-original" aria-hidden="true"></i> React Native</span>
+              <span class="tech-pill"><i class="devicon-tailwindcss-original" aria-hidden="true"></i> Tailwind CSS</span>
             </div>
           </article>
 
@@ -289,8 +382,8 @@
               <span class="skill-cluster-count">02 Runtimes</span>
             </div>
             <div class="skill-badge-grid">
-              <span class="tech-pill"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js</span>
-              <span class="tech-pill"><i class="fas fa-route" aria-hidden="true"></i> Express.js</span>
+              <span class="tech-pill"><i class="devicon-nodejs-plain" aria-hidden="true"></i> Node.js</span>
+              <span class="tech-pill"><i class="devicon-express-original" aria-hidden="true"></i> Express.js</span>
             </div>
           </article>
 
@@ -300,9 +393,9 @@
               <span class="skill-cluster-count">03 Engines</span>
             </div>
             <div class="skill-badge-grid">
-              <span class="tech-pill"><i class="fas fa-table" aria-hidden="true"></i> MySQL</span>
-              <span class="tech-pill"><i class="fas fa-elephant" aria-hidden="true"></i> PostgreSQL</span>
-              <span class="tech-pill"><i class="fas fa-terminal" aria-hidden="true"></i> SQL</span>
+              <span class="tech-pill"><i class="devicon-mysql-original" aria-hidden="true"></i> MySQL</span>
+              <span class="tech-pill"><i class="devicon-postgresql-plain" aria-hidden="true"></i> PostgreSQL</span>
+              <span class="tech-pill"><i class="fas fa-database" aria-hidden="true"></i> SQL</span>
             </div>
           </article>
 
@@ -312,10 +405,10 @@
               <span class="skill-cluster-count">04 Tools</span>
             </div>
             <div class="skill-badge-grid">
-              <span class="tech-pill"><i class="fab fa-git-alt" aria-hidden="true"></i> Git</span>
-              <span class="tech-pill"><i class="fab fa-github" aria-hidden="true"></i> GitHub</span>
-              <span class="tech-pill"><i class="fas fa-paper-plane" aria-hidden="true"></i> Postman</span>
-              <span class="tech-pill"><i class="fas fa-mobile" aria-hidden="true"></i> Expo</span>
+              <span class="tech-pill"><i class="devicon-git-plain" aria-hidden="true"></i> Git</span>
+              <span class="tech-pill"><i class="devicon-github-original" aria-hidden="true"></i> GitHub</span>
+              <span class="tech-pill"><i class="devicon-postman-plain" aria-hidden="true"></i> Postman</span>
+              <span class="tech-pill"><i class="fas fa-mobile-screen" aria-hidden="true"></i> Expo</span>
             </div>
           </article>
         </div>
@@ -332,7 +425,7 @@
         </div>
 
         <!-- 01. FLAGSHIP: FoodFactoryERP -->
-        <article class="flagship-showcase reveal" id="proj-foodfactory" aria-labelledby="foodfactory-title">
+        <article class="flagship-showcase tilt-card reveal" id="proj-foodfactory" aria-labelledby="foodfactory-title">
           <div class="flagship-grid">
             <div>
               <div class="flagship-top-meta">
@@ -446,7 +539,7 @@
         <div class="projects-bento">
 
           <!-- 02. Business Hotel OS -->
-          <article class="proj-card proj-card--span-7 reveal" id="proj-hotel">
+          <article class="proj-card proj-card--span-7 tilt-card reveal" id="proj-hotel">
             <div>
               <div class="proj-top">
                 <span class="proj-num">02 // HOSPITALITY PLATFORM</span>
@@ -480,7 +573,7 @@
           </article>
 
           <!-- 03. REVIVE AI -->
-          <article class="proj-card proj-card--span-5 reveal" id="proj-revive">
+          <article class="proj-card proj-card--span-5 tilt-card reveal" id="proj-revive">
             <div>
               <div class="proj-top">
                 <span class="proj-num">03 // FINTECH AI</span>
@@ -507,7 +600,7 @@
           </article>
 
           <!-- 04. PrivaSight -->
-          <article class="proj-card proj-card--span-6 reveal" id="proj-privasight">
+          <article class="proj-card proj-card--span-6 tilt-card reveal" id="proj-privasight">
             <div>
               <div class="proj-top">
                 <span class="proj-num">04 // HEALTHCARE ML</span>
@@ -534,7 +627,7 @@
           </article>
 
           <!-- 05. QiBR QGate -->
-          <article class="proj-card proj-card--span-6 reveal" id="proj-qibr">
+          <article class="proj-card proj-card--span-6 tilt-card reveal" id="proj-qibr">
             <div>
               <div class="proj-top">
                 <span class="proj-num">05 // CODE TRANSLATION</span>
@@ -562,7 +655,7 @@
           </article>
 
           <!-- 06. AIRE -->
-          <article class="proj-card proj-card--span-5 reveal" id="proj-aire">
+          <article class="proj-card proj-card--span-5 tilt-card reveal" id="proj-aire">
             <div>
               <div class="proj-top">
                 <span class="proj-num">06 // EDTECH PLATFORM</span>
@@ -585,7 +678,7 @@
           </article>
 
           <!-- 07. CampusCare -->
-          <article class="proj-card proj-card--span-7 reveal" id="proj-campuscare">
+          <article class="proj-card proj-card--span-7 tilt-card reveal" id="proj-campuscare">
             <div>
               <div class="proj-top">
                 <span class="proj-num">07 // CAMPUS ITSM MONOREPO</span>
@@ -625,7 +718,7 @@
         <div class="achievements-featured">
 
           <!-- HackZen 2.0 -->
-          <article class="achievement-hero-card reveal">
+          <article class="achievement-hero-card tilt-card reveal">
             <div>
               <div class="achievement-top">
                 <div class="trophy-badge trophy-badge--gold" aria-hidden="true">
@@ -667,7 +760,7 @@
           </article>
 
           <!-- TechFest Internal Hackathon -->
-          <article class="achievement-hero-card achievement-hero-card--win reveal">
+          <article class="achievement-hero-card achievement-hero-card--win tilt-card reveal">
             <div>
               <div class="achievement-top">
                 <div class="trophy-badge trophy-badge--emerald" aria-hidden="true">

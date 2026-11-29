@@ -2056,6 +2056,303 @@ code, pre { font-family: var(--font-mono); }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
+   SECOND-ROUND INTERACTIVE & MOTION ENHANCEMENTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Interactive Cursor Ring */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 212, 255, 0.45);
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transition: width 0.22s var(--ease-out), height 0.22s var(--ease-out), border-color 0.22s ease, background 0.22s ease, opacity 0.3s ease;
+}
+.cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  border-color: var(--cyan);
+  background: rgba(0, 212, 255, 0.08);
+}
+@media (pointer: coarse) {
+  .cursor-ring { display: none; }
+}
+
+/* Hero Canvas */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3D Tilt & Spotlight Cards */
+.tilt-card {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.22s var(--ease-out), box-shadow var(--transition), border-color var(--transition);
+  will-change: transform;
+}
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 212, 255, 0.11), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.tilt-card:hover::after { opacity: 1; }
+
+/* Animated Button Arrow & Magnetic */
+.btn i, .proj-detail-trigger i, .achievement-card-link i {
+  transition: transform 0.22s var(--ease-out);
+}
+.btn:hover i.fa-arrow-right,
+.proj-detail-trigger:hover i,
+.achievement-card-link:hover i {
+  transform: translateX(4px);
+}
+
+/* Hero Workbench Mode Tabs */
+.wb-mode-bar {
+  display: flex;
+  gap: 6px;
+}
+.wb-mode-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-on-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 4px 9px;
+  border-radius: 5px;
+  transition: all 0.2s;
+}
+.wb-mode-btn.active {
+  background: rgba(0, 212, 255, 0.12);
+  border-color: rgba(0, 212, 255, 0.35);
+  color: var(--cyan);
+}
+.wb-panel { display: none; }
+.wb-panel.active { display: block; animation: panelFade 0.28s var(--ease-out); }
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wb-arch-diagram {
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+.wb-arch-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.wb-node {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+.wb-node i {
+  color: var(--cyan);
+  font-size: 1rem;
+  margin-bottom: 6px;
+  display: block;
+}
+.wb-node strong {
+  display: block;
+  font-size: 0.78rem;
+  color: #fff;
+}
+.wb-node span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-on-dark-dim);
+}
+.wb-telemetry-list {
+  padding: 18px 20px;
+  display: grid;
+  gap: 10px;
+}
+.wb-telemetry-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dark);
+  font-size: 0.8rem;
+}
+.wb-telemetry-item code {
+  color: var(--cyan);
+  font-size: 0.75rem;
+}
+
+/* Kinetic Engineering Marquee Strip */
+.marquee-strip {
+  background: #04070e;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 14px 0;
+  overflow: hidden;
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 36px;
+  animation: marqueeScroll 32s linear infinite;
+}
+.marquee-strip:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-on-dark-muted);
+  white-space: nowrap;
+}
+.marquee-item span {
+  color: var(--cyan);
+}
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* About Interactive Mindset Switcher */
+.mindset-switcher {
+  background: var(--bg-light-2);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-light);
+}
+.mindset-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.mindset-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  color: var(--text-on-light-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+.mindset-btn.active {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: var(--cyan);
+}
+.mindset-panel { display: none; }
+.mindset-panel.active { display: block; animation: panelFade 0.25s var(--ease-out); }
+.mindset-panel p {
+  font-size: 0.94rem;
+  color: var(--text-on-light-muted);
+  line-height: 1.65;
+}
+
+/* Connected Architecture Flow above Skills */
+.arch-pipeline {
+  background: rgba(11, 17, 32, 0.7);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.arch-flow-node {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+.arch-flow-node:hover,
+.arch-flow-node.is-active {
+  border-color: var(--cyan);
+  background: rgba(0, 212, 255, 0.08);
+  transform: translateY(-2px);
+}
+.arch-flow-node i {
+  color: var(--cyan);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  display: block;
+}
+.arch-flow-node strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #fff;
+}
+.arch-flow-node span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-on-dark-dim);
+}
+.skill-cluster.is-highlighted {
+  border-color: var(--cyan);
+  box-shadow: 0 0 28px -10px rgba(0, 212, 255, 0.35);
+}
+
+/* Animated SVG Flow Line */
+.flow-dash {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.8s linear infinite;
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+/* Trophy Sheen Animation */
+.trophy-badge {
+  position: relative;
+  overflow: hidden;
+}
+.trophy-badge::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.32) 50%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.65s var(--ease-out);
+}
+.achievement-hero-card:hover .trophy-badge::after {
+  transform: translateX(100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
    RESPONSIVE BREAKPOINTS
    ═══════════════════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {
@@ -2118,7 +2415,9 @@ code, pre { font-family: var(--font-mono); }
   .case-grid-2,
   .case-grid-3,
   .achievements-secondary-grid,
-  .achievement-meta-grid {
+  .achievement-meta-grid,
+  .arch-pipeline,
+  .wb-arch-row {
     grid-template-columns: 1fr;
   }
   .skill-cluster,

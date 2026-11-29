@@ -1,9 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   SOMASRI S — PORTFOLIO INTERACTIONS & MOTION ENGINE
+   SOMASRI S — INTERACTIVE MOTION & ARCHITECTURE ENGINE (v2)
    ═══════════════════════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
   /* ── 1. Mobile Navigation ── */
   const navToggle = document.getElementById('nav-toggle');
@@ -32,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── 2. Header Scroll State, Scroll Progress & Active Section Spy ── */
+  /* ── 2. Header Scroll State, Progress Bar & Active Section Spy ── */
   const header = document.querySelector('.site-header');
   const progressBar = document.getElementById('scroll-progress');
   const sections = document.querySelectorAll('main section[id]');
@@ -40,10 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function handleScroll() {
     const scrollY = window.scrollY;
-
-    if (header) {
-      header.classList.toggle('scrolled', scrollY > 16);
-    }
+    if (header) header.classList.toggle('scrolled', scrollY > 16);
 
     if (progressBar) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -54,37 +52,203 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sections.length && navLinks.length) {
       let currentId = '';
       sections.forEach(sec => {
-        const top = sec.offsetTop - 130;
-        if (scrollY >= top) currentId = sec.id;
+        if (scrollY >= sec.offsetTop - 140) currentId = sec.id;
       });
       navLinks.forEach(link => {
         link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
       });
     }
   }
-
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
-  /* ── 3. Desktop Cursor Glow ── */
+  /* ── 3. Desktop Interactive Cursor Ring & Glow ── */
   const cursorGlow = document.getElementById('cursor-glow');
-  if (cursorGlow && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+  const cursorRing = document.getElementById('cursor-ring');
+  if (!prefersReducedMotion && isFinePointer && cursorGlow && cursorRing) {
+    let mouseX = -200, mouseY = -200;
+    let ringX = -200, ringY = -200;
+
     window.addEventListener('pointermove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
       cursorGlow.style.opacity = '1';
-      cursorGlow.style.left = `${e.clientX}px`;
-      cursorGlow.style.top = `${e.clientY}px`;
+      cursorGlow.style.left = `${mouseX}px`;
+      cursorGlow.style.top = `${mouseY}px`;
+      cursorRing.style.opacity = '1';
     }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
       cursorGlow.style.opacity = '0';
+      cursorRing.style.opacity = '0';
+    });
+
+    const interactiveSelector = 'a, button, .proj-card, .achievement-hero-card, .tech-pill, .pillar-card';
+    document.addEventListener('pointerover', (e) => {
+      if (e.target.closest(interactiveSelector)) cursorRing.classList.add('is-hover');
+    });
+    document.addEventListener('pointerout', (e) => {
+      if (e.target.closest(interactiveSelector)) cursorRing.classList.remove('is-hover');
+    });
+
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(animateCursor);
+    }
+    requestAnimationFrame(animateCursor);
+  }
+
+  /* ── 4. Magnetic Buttons ── */
+  if (!prefersReducedMotion && isFinePointer) {
+    document.querySelectorAll('.btn-magnetic').forEach(btn => {
+      btn.addEventListener('pointermove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.2;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+        btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
     });
   }
 
-  /* ── 4. Scroll Reveal Animations ── */
+  /* ── 5. 3D Card Tilt & Pointer Spotlight ── */
+  if (!prefersReducedMotion && isFinePointer) {
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - py) * 5;
+        const ry = (px - 0.5) * 6;
+        card.style.setProperty('--mx', `${px * 100}%`);
+        card.style.setProperty('--my', `${py * 100}%`);
+        card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  /* ── 6. Hero Constellation Node Canvas ── */
+  const heroCanvas = document.getElementById('hero-canvas');
+  if (heroCanvas && !prefersReducedMotion) {
+    const ctx = heroCanvas.getContext('2d');
+    const heroSection = document.getElementById('home');
+    let width = 0, height = 0;
+    let pointer = { x: null, y: null };
+    let heroVisible = true;
+    const nodeCount = window.innerWidth < 768 ? 22 : 42;
+    const nodes = [];
+
+    function resizeCanvas() {
+      if (!heroSection) return;
+      width = heroCanvas.width = heroSection.offsetWidth;
+      height = heroCanvas.height = heroSection.offsetHeight;
+    }
+
+    function initNodes() {
+      nodes.length = 0;
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 1
+        });
+      }
+    }
+
+    resizeCanvas();
+    initNodes();
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initNodes();
+    });
+
+    if (heroSection && isFinePointer) {
+      heroSection.addEventListener('pointermove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+      }, { passive: true });
+      heroSection.addEventListener('pointerleave', () => {
+        pointer.x = null;
+        pointer.y = null;
+      });
+    }
+
+    if ('IntersectionObserver' in window && heroSection) {
+      const heroObs = new IntersectionObserver((entries) => {
+        heroVisible = entries[0].isIntersecting;
+      }, { threshold: 0.05 });
+      heroObs.observe(heroSection);
+    }
+
+    function drawCanvas() {
+      if (heroVisible && ctx) {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 212, 255, 0.45)';
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 135) * 0.16})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          if (pointer.x !== null) {
+            const pDist = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+            if (pDist < 170) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `rgba(0, 212, 255, ${(1 - pDist / 170) * 0.28})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(drawCanvas);
+    }
+    requestAnimationFrame(drawCanvas);
+  }
+
+  /* ── 7. Staggered Scroll Reveals ── */
   const revealEls = document.querySelectorAll('.reveal');
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach(el => el.classList.add('visible'));
   } else {
+    document.querySelectorAll('.skills-ecosystem-grid, .projects-bento, .about-pillars, .achievements-featured').forEach(group => {
+      group.querySelectorAll('.reveal').forEach((child, idx) => {
+        child.style.transitionDelay = `${Math.min(idx * 70, 350)}ms`;
+      });
+    });
+
     const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -92,48 +256,79 @@ document.addEventListener('DOMContentLoaded', () => {
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
     revealEls.forEach(el => revealObserver.observe(el));
   }
 
-  /* ── 5. Interactive Skills Ecosystem Filter ── */
+  /* ── 8. Hero Workbench Mode Switcher ── */
+  const wbTabBtns = document.querySelectorAll('.wb-mode-btn');
+  const wbPanels = document.querySelectorAll('.wb-panel');
+  wbTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.wbMode;
+      wbTabBtns.forEach(b => b.classList.remove('active'));
+      wbPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = document.getElementById(`wb-panel-${target}`);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  /* ── 9. About Interactive Focus Switcher ── */
+  const mindsetBtns = document.querySelectorAll('.mindset-btn');
+  const mindsetPanels = document.querySelectorAll('.mindset-panel');
+  mindsetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.mindset;
+      mindsetBtns.forEach(b => b.classList.remove('active'));
+      mindsetPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = document.getElementById(`mindset-${target}`);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  /* ── 10. Interactive Skills Ecosystem & Architecture Sync ── */
   const filterBtns = document.querySelectorAll('.skill-filter-btn');
   const skillClusters = document.querySelectorAll('.skill-cluster');
+  const archNodes = document.querySelectorAll('.arch-flow-node');
 
-  if (filterBtns.length && skillClusters.length) {
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const category = btn.dataset.filter;
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        skillClusters.forEach(cluster => {
-          const match = category === 'all' || cluster.dataset.category === category;
-          cluster.classList.toggle('is-dimmed', !match);
-        });
-      });
+  function activateSkillLayer(category) {
+    filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === category));
+    skillClusters.forEach(cluster => {
+      const match = category === 'all' || cluster.dataset.category === category;
+      cluster.classList.toggle('is-dimmed', !match);
+      cluster.classList.toggle('is-highlighted', category !== 'all' && match);
+    });
+    archNodes.forEach(node => {
+      const match = category === 'all' || node.dataset.archLayer === category;
+      node.classList.toggle('is-active', match);
     });
   }
 
-  /* ── 6. Flagship ERP Interactive Preview Tabs ── */
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => activateSkillLayer(btn.dataset.filter));
+  });
+  archNodes.forEach(node => {
+    node.addEventListener('click', () => activateSkillLayer(node.dataset.archLayer));
+  });
+
+  /* ── 11. Flagship ERP Interactive Preview Tabs ── */
   const erpTabBtns = document.querySelectorAll('.erp-tab-btn');
   const erpPanels = document.querySelectorAll('.erp-panel');
-
-  if (erpTabBtns.length && erpPanels.length) {
-    erpTabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.erpTab;
-        erpTabBtns.forEach(b => b.classList.remove('active'));
-        erpPanels.forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        const panel = document.getElementById(`erp-panel-${target}`);
-        if (panel) panel.classList.add('active');
-      });
+  erpTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.erpTab;
+      erpTabBtns.forEach(b => b.classList.remove('active'));
+      erpPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = document.getElementById(`erp-panel-${target}`);
+      if (panel) panel.classList.add('active');
     });
-  }
+  });
 
-  /* ── 7. Project Case Study Modal (Projects 02 - 07) ── */
+  /* ── 12. Project Case Study Modal (Projects 02 - 07) ── */
   const projectData = {
     hotel: {
       eyebrow: '02 // HOSPITALITY & MOBILE SYSTEMS',
@@ -149,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stack: ['React Native', 'Expo', 'Node.js', 'Express.js', 'PostgreSQL']
     },
     revive: {
-      eyebrow: '03 // FINTECH & AI AGENTS (HACKATHON FINALIST)',
+      eyebrow: '03 // FINTECH & AI AGENTS',
       title: 'REVIVE AI — FinTech Revenue Recovery Agent',
       summary: 'An AI-powered FinTech agent that detects at-risk revenue streams, predicts customer churn patterns, and surfaces automated recovery recommendations for finance and operations teams.',
       contribution: 'Built the Python ML prediction pipeline, designed the React analytics dashboard for revenue insights, and connected backend ingestion via Express.js APIs.',
@@ -162,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stack: ['Python', 'AI / ML', 'React', 'Node.js', 'Express.js']
     },
     privasight: {
-      eyebrow: '04 // HEALTHCARE & PRIVACY ML (HACKATHON FINALIST)',
+      eyebrow: '04 // HEALTHCARE & PRIVACY ML',
       title: 'PrivaSight — Privacy-Preserving Healthcare ML',
       summary: 'A privacy-first machine learning framework for healthcare analytics. Applies differential privacy and federated learning techniques so models train on sensitive patient data without centralizing raw records.',
       contribution: 'Implemented differential privacy mechanisms in Python, engineered the data anonymisation pipeline, and built the evaluation framework for healthcare datasets.',
@@ -227,7 +422,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function openProjectModal(key) {
     const data = projectData[key];
     if (!data || !modal) return;
-
     modalEyebrow.textContent = data.eyebrow;
     modalTitle.textContent = data.title;
     modalSummary.textContent = data.summary;
@@ -264,7 +458,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-project-modal]').forEach(btn => {
     btn.addEventListener('click', () => openProjectModal(btn.dataset.projectModal));
   });
-
   if (modalClose) modalClose.addEventListener('click', closeProjectModal);
   if (modal) {
     modal.addEventListener('click', (e) => {
@@ -275,7 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── 8. Contact Form Handler ── */
+  /* ── 13. Contact Form Handler ── */
   const form = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
   if (form && formStatus) {
@@ -284,13 +477,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const name = form.name.value.trim();
       const email = form.email.value.trim();
       const message = form.message.value.trim();
-
       if (!name || !email || !message) {
         formStatus.textContent = 'Please complete your name, email, and message.';
         formStatus.className = 'form-note error';
         return;
       }
-
       const subject = encodeURIComponent(`Portfolio Enquiry from ${name}`);
       const body = encodeURIComponent(`From: ${name}\nEmail: ${email}\n\n${message}`);
       window.location.href = `mailto:somasri7300@gmail.com?subject=${subject}&body=${body}`;

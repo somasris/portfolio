@@ -3,6 +3,11 @@
    Unified Navigation, Scroll Reveal, Flagship Tabs & Case Study Modal
    ═══════════════════════════════════════════════════════════════════════ */
 
+// Activate async-loaded stylesheets without inline onload handlers (CSP-safe)
+document.querySelectorAll('link[data-async-css]').forEach((link) => {
+  link.media = 'all';
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFinePointer = window.matchMedia('(pointer: fine)').matches;

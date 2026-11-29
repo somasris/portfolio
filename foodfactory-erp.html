@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="FoodFactoryERP Case Study — Full-stack, offline-capable Enterprise Resource Planning platform for food manufacturing built by Somasri S." />
+  <title>FoodFactoryERP — Technical Case Study | Somasri S</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Somasri S — Back to Portfolio">
+        <img src="mee.jpg" alt="Somasri S" class="avatar" width="40" height="40">
+        <div class="brand-text">
+          <span class="name">Somasri S</span>
+          <span class="role">Full-Stack Developer</span>
+        </div>
+      </a>
+
+      <button id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation" class="nav-toggle">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Case study navigation">
+        <ul>
+          <li><a href="index.html#projects">All Projects</a></li>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#workflows">Workflows</a></li>
+          <li><a href="#offline">Offline Sync</a></li>
+          <li><a href="#testing">Testing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══ CASE STUDY HERO ═══ -->
+    <section class="case-hero" id="overview">
+      <div class="container">
+        <a href="index.html#projects" class="case-breadcrumb">
+          <i class="fas fa-arrow-left"></i> Back to Portfolio Projects
+        </a>
+
+        <div class="case-hero-header">
+          <img src="assets/foodfactory-symbol.svg" alt="FoodFactoryERP brand symbol" class="case-hero-logo" width="60" height="60">
+          <div>
+            <div class="flagship-badges">
+              <span class="flagship-badge"><i class="fas fa-star"></i> Flagship Case Study</span>
+              <span class="flagship-context">Enterprise Resource Planning · Food Manufacturing</span>
+            </div>
+            <h1 class="case-title">FoodFactoryERP</h1>
+          </div>
+        </div>
+
+        <p class="case-subtitle">
+          A production-grade, offline-capable Enterprise Resource Planning (ERP) platform engineered for
+          small-to-medium packaged food manufacturers in South India. Developed as an individual internship
+          project for the <strong>Centre for Digital Infrastructure, National Institute of Technology, Tiruchirappalli</strong>,
+          connecting Sales-to-Cash, FEFO batch inventory, BOM production, quality isolation, GST compliance,
+          and multi-role factory governance in one transactional system.
+        </p>
+
+        <div class="case-actions">
+          <a href="https://github.com/somasris/FoodFactoryERP" target="_blank" rel="noopener" class="btn primary">
+            <i class="fab fa-github"></i> View Repository
+          </a>
+          <span class="project-link-unavailable" title="No public live deployment URL">
+            <i class="fas fa-external-link-alt"></i> Live Demo N/A (Local / Private Infra)
+          </span>
+          <a href="index.html#contact" class="btn ghost">
+            <i class="fas fa-envelope"></i> Discuss This Project
+          </a>
+        </div>
+
+        <div class="flagship-metrics" style="margin-bottom: 24px;" aria-label="Verified repository metrics">
+          <div class="flagship-metric"><strong>109</strong><span>Prisma Models (61 Enums)</span></div>
+          <div class="flagship-metric"><strong>20</strong><span>Backend API Modules</span></div>
+          <div class="flagship-metric"><strong>27</strong><span>PostgreSQL Migrations</span></div>
+          <div class="flagship-metric"><strong>157 / 157</strong><span>Web Tests Passing</span></div>
+        </div>
+
+        <nav class="case-toc" aria-label="Case study sections">
+          <p class="case-toc-title">Case Study Sections</p>
+          <div class="case-toc-links">
+            <a href="#problem-solution">Problem &amp; Solution</a>
+            <a href="#architecture">System Architecture</a>
+            <a href="#stack">Tech Stack</a>
+            <a href="#modules">Core ERP Modules</a>
+            <a href="#workflows">Sales-to-Cash Workflow</a>
+            <a href="#engineering">Engineering Highlights</a>
+            <a href="#database">Database &amp; Transactions</a>
+            <a href="#security">Security &amp; RBAC</a>
+            <a href="#offline">Offline-First Architecture</a>
+            <a href="#testing">Testing &amp; QA</a>
+            <a href="#contributions">My Contributions</a>
+            <a href="#status">Implementation Status</a>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ═══ 1. PROBLEM & PROPOSED SOLUTION ═══ -->
+    <section class="case-section" id="problem-solution">
+      <div class="container">
+        <p class="case-section-num">01 · Problem &amp; Solution</p>
+        <h2 class="section-title">Operational Complexity in Food Manufacturing</h2>
+        <p class="section-sub">Why generic CRUD apps fail on real factory floors — and how FoodFactoryERP solves it.</p>
+
+        <div class="case-grid-2">
+          <div class="case-card">
+            <h3><i class="fas fa-exclamation-triangle"></i> The Business Problem</h3>
+            <ul class="case-list">
+              <li><strong>Disjointed Tracking:</strong> Raw materials (flours, oils, spices, packaging) are tracked on paper while customer orders arrive over phone or messaging apps.</li>
+              <li><strong>Untracked Yield &amp; Wastage:</strong> Frying, roasting, and packaging generate variable yields and scrap rarely reconciled against standard BOM recipes.</li>
+              <li><strong>Inaccurate Unit Costing:</strong> Dynamic packaging costs (pouches, nitrogen flushing, master cartons) and labour/machine overheads are omitted from batch costs.</li>
+              <li><strong>GST &amp; Traceability Risk:</strong> Reconciling multi-bracket GST (5%, 12%, 18%) and tracing defective batches for recalls is slow and error-prone.</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-check-circle"></i> The Proposed ERP Solution</h3>
+            <ul class="case-list">
+              <li><strong>Unified Digital Spine:</strong> Connects customer orders, FEFO stock reservation, BOM production batches, quality release, GST invoicing, and payment allocation.</li>
+              <li><strong>5 Role-Specific Workspaces:</strong> Dedicated permission-gated views for <code>OWNER</code>, <code>ADMIN</code>, <code>SALESMAN</code>, <code>PRODUCTION</code>, and <code>AUDITOR</code>.</li>
+              <li><strong>Batch-Level Traceability:</strong> Full forward/backward genealogy with QR labels (<code>BatchQrReference</code>) linking finished goods back to raw material lots.</li>
+              <li><strong>Resilient Factory Connectivity:</strong> Installable PWA with Dexie/IndexedDB offline draft queueing and idempotent server synchronization.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 2. SYSTEM ARCHITECTURE ═══ -->
+    <section class="case-section" id="architecture">
+      <div class="container">
+        <p class="case-section-num">02 · System Architecture</p>
+        <h2 class="section-title">Decoupled Monorepo &amp; Layered Service Architecture</h2>
+        <p class="section-sub">Independent <code>apps/web</code> and <code>apps/api</code> workspaces coordinated with pnpm, strict TypeScript, and PostgreSQL.</p>
+
+        <div class="case-diagram-wrap" role="img" aria-label="FoodFactoryERP System Architecture Diagram">
+          <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c5cff" />
+              </marker>
+            </defs>
+            <!-- Client Box -->
+            <rect x="16" y="24" width="240" height="212" rx="12" fill="#0f1c38" stroke="#7c5cff" stroke-opacity="0.6" stroke-width="1.5"/>
+            <text x="136" y="52" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">Browser / PWA Client</text>
+            <text x="136" y="70" text-anchor="middle" fill="#8899aa" font-size="11" font-family="Inter, sans-serif">React 18 · Vite 6 · Tailwind CSS</text>
+            <rect x="34" y="88" width="204" height="36" rx="8" fill="#162447" stroke="#2d3e66"/>
+            <text x="136" y="110" text-anchor="middle" fill="#dde6f0" font-size="11" font-weight="600" font-family="Inter, sans-serif">TanStack Query v5 + React Router v7</text>
+            <rect x="34" y="134" width="204" height="36" rx="8" fill="#162447" stroke="#00d4ff" stroke-opacity="0.4"/>
+            <text x="136" y="156" text-anchor="middle" fill="#00d4ff" font-size="11" font-weight="600" font-family="Inter, sans-serif">Dexie (IndexedDB) + Offline Queue</text>
+            <rect x="34" y="180" width="204" height="36" rx="8" fill="#162447" stroke="#22d3a0" stroke-opacity="0.4"/>
+            <text x="136" y="202" text-anchor="middle" fill="#22d3a0" font-size="11" font-weight="600" font-family="Inter, sans-serif">Workbox SW (App Shell · API NetworkOnly)</text>
+
+            <!-- Arrow 1 -->
+            <line x1="256" y1="130" x2="314" y2="130" stroke="#7c5cff" stroke-width="2" marker-end="url(#arrow)" />
+            <text x="285" y="118" text-anchor="middle" fill="#8899aa" font-size="10" font-family="Inter, sans-serif">HTTPS</text>
+            <text x="285" y="146" text-anchor="middle" fill="#8899aa" font-size="10" font-family="Inter, sans-serif">/api/v1</text>
+
+            <!-- API Box -->
+            <rect x="318" y="24" width="276" height="212" rx="12" fill="#0f1c38" stroke="#00d4ff" stroke-opacity="0.5" stroke-width="1.5"/>
+            <text x="456" y="52" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">Express REST API (Node.js + TS)</text>
+            <text x="456" y="70" text-anchor="middle" fill="#8899aa" font-size="11" font-family="Inter, sans-serif">20 Domain Modules · Layered Services</text>
+            <rect x="336" y="88" width="240" height="36" rx="8" fill="#162447" stroke="#2d3e66"/>
+            <text x="456" y="110" text-anchor="middle" fill="#dde6f0" font-size="11" font-weight="600" font-family="Inter, sans-serif">JWT Auth · Argon2 · RBAC + Warehouse Scope</text>
+            <rect x="336" y="134" width="240" height="36" rx="8" fill="#162447" stroke="#2d3e66"/>
+            <text x="456" y="156" text-anchor="middle" fill="#dde6f0" font-size="11" font-weight="600" font-family="Inter, sans-serif">Zod DTO Validation · Rate Limiting · AuditLog</text>
+            <rect x="336" y="180" width="240" height="36" rx="8" fill="#162447" stroke="#7c5cff" stroke-opacity="0.5"/>
+            <text x="456" y="202" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="600" font-family="Inter, sans-serif">SyncService (Idempotency &amp; Conflict Detection)</text>
+
+            <!-- Arrow 2 -->
+            <line x1="594" y1="130" x2="652" y2="130" stroke="#7c5cff" stroke-width="2" marker-end="url(#arrow)" />
+            <text x="623" y="118" text-anchor="middle" fill="#8899aa" font-size="10" font-family="Inter, sans-serif">Prisma</text>
+            <text x="623" y="146" text-anchor="middle" fill="#8899aa" font-size="10" font-family="Inter, sans-serif">$transaction</text>
+
+            <!-- DB Box -->
+            <rect x="656" y="24" width="208" height="212" rx="12" fill="#0f1c38" stroke="#22d3a0" stroke-opacity="0.5" stroke-width="1.5"/>
+            <text x="760" y="52" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">PostgreSQL 16+</text>
+            <text x="760" y="70" text-anchor="middle" fill="#8899aa" font-size="11" font-family="Inter, sans-serif">Authoritative Ledger</text>
+            <rect x="674" y="88" width="172" height="36" rx="8" fill="#162447" stroke="#2d3e66"/>
+            <text x="760" y="110" text-anchor="middle" fill="#dde6f0" font-size="11" font-weight="600" font-family="Inter, sans-serif">109 Models · 61 Enums</text>
+            <rect x="674" y="134" width="172" height="36" rx="8" fill="#162447" stroke="#2d3e66"/>
+            <text x="760" y="156" text-anchor="middle" fill="#dde6f0" font-size="11" font-weight="600" font-family="Inter, sans-serif">Decimal(p,s) Precision</text>
+            <rect x="674" y="180" width="172" height="36" rx="8" fill="#162447" stroke="#2d3e66"/>
+            <text x="760" y="202" text-anchor="middle" fill="#dde6f0" font-size="11" font-weight="600" font-family="Inter, sans-serif">Row-Level Stock Locks</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 3. TECHNOLOGY STACK ═══ -->
+    <section class="case-section" id="stack">
+      <div class="container">
+        <p class="case-section-num">03 · Verified Technology Stack</p>
+        <h2 class="section-title">Stack Audited From Package Manifests</h2>
+        <p class="section-sub">Every technology listed below is directly verified in <code>apps/web/package.json</code> and <code>apps/api/package.json</code>.</p>
+
+        <div class="case-grid-3">
+          <div class="case-card">
+            <h3><i class="fas fa-desktop"></i> Frontend &amp; PWA</h3>
+            <ul class="case-list">
+              <li>React 18.3, TypeScript 5.7, Vite 6.1</li>
+              <li>Tailwind CSS 3.4, Lucide React icons</li>
+              <li>React Router v7.1 &amp; TanStack Query v5.66</li>
+              <li>React Hook Form + Zod validation</li>
+              <li><code>vite-plugin-pwa</code> 2.0 + Workbox Window</li>
+              <li>Dexie 4.4 (IndexedDB offline storage)</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-server"></i> Backend &amp; Documents</h3>
+            <ul class="case-list">
+              <li>Node.js 20+, TypeScript, Express.js 4.21</li>
+              <li>Prisma ORM 5.22 + PostgreSQL 16+</li>
+              <li>Argon2 password hashing &amp; JWT auth</li>
+              <li>Zod DTO &amp; environment validation</li>
+              <li><code>pdfkit</code> (GST invoices &amp; credit notes)</li>
+              <li><code>exceljs</code> &amp; <code>qrcode</code> (exports &amp; batch QR)</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-vial"></i> Tooling &amp; Quality</h3>
+            <ul class="case-list">
+              <li>pnpm workspaces monorepo</li>
+              <li>Vitest 5.1 + Supertest (API tests)</li>
+              <li>React Testing Library + <code>fake-indexeddb</code></li>
+              <li>ESLint 9 + Prettier 3.5</li>
+              <li>Docker &amp; Docker Compose (PostgreSQL)</li>
+              <li><code>express-rate-limit</code> &amp; <code>cookie-parser</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 4. CORE ERP MODULES ═══ -->
+    <section class="case-section" id="modules">
+      <div class="container">
+        <p class="case-section-num">04 · Core ERP Modules</p>
+        <h2 class="section-title">Module-Wise Business Capabilities</h2>
+        <p class="section-sub">Verified across the 20 backend modules in <code>apps/api/src/modules/</code>.</p>
+
+        <div class="case-grid-2">
+          <div class="case-card">
+            <h3><i class="fas fa-shopping-cart"></i> A. Sales &amp; Order Management</h3>
+            <ul class="case-list">
+              <li>Customer master &amp; multi-address management (<code>Customer</code>, <code>CustomerAddress</code>).</li>
+              <li>Sales order lifecycle: Draft → Submitted → Approved → Confirmed → Fulfilled / Cancelled.</li>
+              <li>Authoritative GST bracket &amp; Decimal pricing calculations.</li>
+              <li>Real-time stock availability validation and shortage diagnostics per line item.</li>
+              <li>FEFO inventory reservation, order fulfilment, GST PDF invoicing, and credit notes.</li>
+              <li>Customer payments, invoice-level payment allocation, and ageing/outstanding tracking.</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-boxes"></i> B. Inventory &amp; Warehouse Management</h3>
+            <ul class="case-list">
+              <li>Raw material, packaging, and finished goods inventory balances &amp; batch tracking.</li>
+              <li>Transactional receipts, issues, adjustments, and inter-warehouse transfers.</li>
+              <li>Immutable <code>InventoryTransaction</code> &amp; <code>InventoryTransactionLine</code> ledger entries.</li>
+              <li>Smart warehouse hierarchy: Zone → Rack → Shelf → Bin stock allocations.</li>
+              <li>Cycle count plans, stock audits, and barcode/label generation.</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-cogs"></i> C. Production &amp; BOM Management</h3>
+            <ul class="case-list">
+              <li>Versioned Bills of Materials (<code>BOM</code>, <code>BOMVersion</code>, <code>BOMItem</code>, <code>BOMOverhead</code>).</li>
+              <li>Production planning with net material requirement calculation against demand.</li>
+              <li>Work order scheduling and release to factory floor execution.</li>
+              <li>Batch consumption, material returns, execution/downtime logs, and variance approval.</li>
+              <li>Batch unit costing (material, labour, machine, overhead) &amp; Live Factory Pulse + TV Mode.</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-shield-alt"></i> D. Quality Management &amp; Traceability</h3>
+            <ul class="case-list">
+              <li>Quality lifecycle states: <code>PENDING_INSPECTION</code>, <code>ACCEPTED</code>, <code>QUARANTINE</code>, <code>REJECTED</code>.</li>
+              <li>Dedicated <code>QualityInspection</code> records with inspector decision auditability.</li>
+              <li>Strict quality isolation enforced in transfers, production consumption, and sales reservations.</li>
+              <li>Batch genealogy &amp; opaque-token QR traceability (<code>BatchQrReference</code>) for recall lookup.</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-chart-line"></i> E. Financial, Purchasing &amp; BI Reporting</h3>
+            <ul class="case-list">
+              <li>Customer payment allocation with automatic invoice status recomputation (<code>UNPAID</code> / <code>PARTIALLY_PAID</code> / <code>PAID</code>).</li>
+              <li>Supplier invoices, receipt matching, and Input Tax Credit (ITC) status tracking.</li>
+              <li>Executive BI dashboard, sales/production analytics, and receivables ageing reports.</li>
+              <li>Standardized Excel (<code>exceljs</code>) and PDF (<code>pdfkit</code>) report exports.</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-user-shield"></i> F. Governance, Collaboration &amp; Auditability</h3>
+            <ul class="case-list">
+              <li>Fine-grained RBAC (<code>Role</code>, <code>Permission</code>, <code>RolePermission</code>) + warehouse access scoping.</li>
+              <li>Full <code>AuditLog</code> diffs and per-entity status history tables across orders, plans, and batches.</li>
+              <li>Factory collaboration: shift handovers and material substitution approval workflows.</li>
+              <li>English + Tamil (<code>en</code> / <code>ta</code>) localization, Global Command Center (<code>Ctrl + K</code>), and SSE notifications.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 5. INTERCONNECTED BUSINESS WORKFLOWS ═══ -->
+    <section class="case-section" id="workflows">
+      <div class="container">
+        <p class="case-section-num">05 · Interconnected Business Workflows</p>
+        <h2 class="section-title">Sales-to-Cash End-to-End Flow</h2>
+        <p class="section-sub">How Sales, Inventory, Quality, Invoicing, and Payments coordinate inside atomic database transactions.</p>
+
+        <div class="case-diagram-wrap" role="img" aria-label="Sales-to-Cash Workflow Diagram">
+          <svg viewBox="0 0 920 150" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#00d4ff" />
+              </marker>
+            </defs>
+            <!-- Steps -->
+            <g font-family="Inter, sans-serif" text-anchor="middle">
+              <rect x="8" y="34" width="94" height="62" rx="10" fill="#162447" stroke="#7c5cff"/>
+              <text x="55" y="60" fill="#fff" font-size="11" font-weight="700">Customer</text>
+              <text x="55" y="76" fill="#8899aa" font-size="10">&amp; Sales Order</text>
+              <line x1="102" y1="65" x2="118" y2="65" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+              <rect x="122" y="34" width="104" height="62" rx="10" fill="#162447" stroke="#2d3e66"/>
+              <text x="174" y="60" fill="#fff" font-size="11" font-weight="700">Stock Check</text>
+              <text x="174" y="76" fill="#8899aa" font-size="10">ACCEPTED + Unexpired</text>
+              <line x1="226" y1="65" x2="242" y2="65" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+              <rect x="246" y="34" width="104" height="62" rx="10" fill="#162447" stroke="#7c5cff"/>
+              <text x="298" y="60" fill="#fff" font-size="11" font-weight="700">FEFO Reserve</text>
+              <text x="298" y="76" fill="#8899aa" font-size="10">Row-Locked Confirm</text>
+              <line x1="350" y1="65" x2="366" y2="65" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+              <rect x="370" y="34" width="100" height="62" rx="10" fill="#162447" stroke="#2d3e66"/>
+              <text x="420" y="60" fill="#fff" font-size="11" font-weight="700">Fulfilment</text>
+              <text x="420" y="76" fill="#8899aa" font-size="10">Ledger Deduction</text>
+              <line x1="470" y1="65" x2="486" y2="65" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+              <rect x="490" y="34" width="100" height="62" rx="10" fill="#162447" stroke="#2d3e66"/>
+              <text x="540" y="60" fill="#fff" font-size="11" font-weight="700">GST Invoice</text>
+              <text x="540" y="76" fill="#8899aa" font-size="10">Decimal + PDF</text>
+              <line x1="590" y1="65" x2="606" y2="65" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+              <rect x="610" y="34" width="100" height="62" rx="10" fill="#162447" stroke="#22d3a0"/>
+              <text x="660" y="60" fill="#fff" font-size="11" font-weight="700">Payment</text>
+              <text x="660" y="76" fill="#8899aa" font-size="10">&amp; Allocation</text>
+              <line x1="710" y1="65" x2="726" y2="65" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+              <rect x="730" y="34" width="180" height="62" rx="10" fill="#162447" stroke="#22d3a0"/>
+              <text x="820" y="58" fill="#22d3a0" font-size="11" font-weight="700">Authoritative Status</text>
+              <text x="820" y="76" fill="#8899aa" font-size="10">UNPAID → PARTIAL → PAID</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="case-callout">
+          <strong>Transactional Consistency:</strong> Each stage validates warehouse scope and quality eligibility before mutating balances.
+          Order confirmation invokes <code>InventoryReservationService.reserveStockInTx</code> inside a Prisma transaction so concurrent orders cannot double-allocate the same batch stock.
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 6. ENGINEERING HIGHLIGHTS ═══ -->
+    <section class="case-section" id="engineering">
+      <div class="container">
+        <p class="case-section-num">06 · Engineering Highlights</p>
+        <h2 class="section-title">Solving Real Factory &amp; Financial Edge Cases</h2>
+        <p class="section-sub">Concrete engineering mechanisms verified in the backend service layer.</p>
+
+        <div class="case-grid-2">
+          <div class="case-card">
+            <h3><i class="fas fa-lock"></i> Inventory Consistency &amp; FEFO</h3>
+            <p>
+              <code>InventoryReservationService</code> uses <code>lockInventoryItems</code> to acquire row-level locks during reservation and fulfilment, sorting eligible lots by First-Expired-First-Out (<code>sortFefo</code>) so perishable ingredients and finished goods move in expiry order without race conditions.
+            </p>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-filter"></i> Quality Status Isolation</h3>
+            <p>
+              Completed production batches default to <code>PENDING_INSPECTION</code>. Both <code>InventoryTransferService</code> and <code>ProductionBatchService</code> explicitly reject any batch where <code>qualityStatus !== 'ACCEPTED'</code>, and sales reservation queries exclude expired and non-accepted lots.
+            </p>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-calculator"></i> Decimal Financial Accuracy</h3>
+            <p>
+              All prices, GST brackets, invoice totals, credit notes, and payment allocations use <code>Prisma.Decimal</code> (2-decimal rounding via <code>.toDecimalPlaces(2)</code>), preventing JavaScript IEEE-754 floating-point drift. Outstanding balances recompute transactionally as <code>max(0, GrandTotal - NetAllocatedPayments - IssuedCreditNotes)</code>.
+            </p>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-history"></i> BOM Reconciliation &amp; Auditability</h3>
+            <p>
+              <code>MaterialFgService.getBatchReconciliation</code> separates BOM standard quantity from BOM scrap tolerance to avoid double-counting wastage, flags excess variance above configurable thresholds, and records immutable <code>AuditLog</code> entries plus per-entity status histories.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 7. DATABASE & SECURITY ═══ -->
+    <section class="case-section" id="database">
+      <div class="container">
+        <p class="case-section-num">07 · Database &amp; Security Architecture</p>
+        <h2 class="section-title">PostgreSQL Schema, Transactions &amp; RBAC</h2>
+        <p class="section-sub">Designed for multi-warehouse isolation, atomic document numbering, and auditable access control.</p>
+
+        <div class="case-grid-2" id="security">
+          <div class="case-card">
+            <h3><i class="fas fa-database"></i> Database &amp; Transaction Design</h3>
+            <ul class="case-list">
+              <li><strong>109 Prisma Models &amp; 61 Enums</strong> across 27 versioned migrations in <code>apps/api/prisma/</code>.</li>
+              <li><strong>Atomic Sequence Generation:</strong> Indian Financial Year document numbers (e.g., <code>PAY/2026-27/00001</code>) generated via PostgreSQL <code>INSERT ... ON CONFLICT DO UPDATE ... RETURNING</code> inside transactions.</li>
+              <li><strong>Inventory Ledger Integrity:</strong> Every receipt, issue, transfer, adjustment, and fulfilment writes paired balance updates and transaction ledger rows atomically.</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-key"></i> Security &amp; Authorization</h3>
+            <ul class="case-list">
+              <li><strong>Authentication:</strong> Argon2 password hashing, short-lived JWT access tokens, and <code>RefreshToken</code> / <code>UserSession</code> management with coalesced refresh handling.</li>
+              <li><strong>RBAC &amp; Warehouse Scope:</strong> Middleware enforces granular permissions (<code>requirePermissions</code>) plus <code>UserWarehouseAccess</code> filtering per user.</li>
+              <li><strong>Read-Only Auditor Guard:</strong> <code>AUDITOR</code> role is strictly blocked from mutating endpoints and offline sync pushes while retaining full compliance visibility.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 8. OFFLINE-FIRST ARCHITECTURE ═══ -->
+    <section class="case-section" id="offline">
+      <div class="container">
+        <p class="case-section-num">08 · Offline-First Architecture (Level 3)</p>
+        <h2 class="section-title">Resilient Operation for Low-Connectivity Factory Floors</h2>
+        <p class="section-sub">Local-first draft queueing and read caching backed by server-authoritative transactional sync.</p>
+
+        <div class="case-grid-2">
+          <div class="case-card">
+            <h3><i class="fas fa-wifi"></i> Client-Side Offline Stack</h3>
+            <ul class="case-list">
+              <li><strong>Workbox PWA:</strong> Precaches app shell &amp; <code>/offline.html</code>; enforces <code>NetworkOnly</code> on all <code>/api/.*</code> routes so sensitive ERP payloads never enter shared Cache Storage.</li>
+              <li><strong>Dexie (IndexedDB):</strong> <code>FoodFactoryOfflineDB</code> maintains 6 user-partitioned stores (<code>cachedEntities</code>, <code>pendingOperations</code>, <code>syncAttempts</code>, <code>syncConflicts</code>, preferences, metadata).</li>
+              <li><strong>Zero Credential Persistence:</strong> <code>sanitizeForOfflineStorage()</code> strips passwords and tokens before IndexedDB writes; logout purges user caches.</li>
+              <li><strong>Multi-Tab Sync Lock:</strong> <code>withSyncLock</code> coordinates background sync across tabs via Web Locks API with a <code>localStorage</code> lease fallback.</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-sync-alt"></i> Server Sync, Idempotency &amp; Conflicts</h3>
+            <ul class="case-list">
+              <li><strong>Allowlisted Offline Mutations:</strong> Supports 14 draft/logging operations (inventory drafts, sales order drafts/submit, batch progress/downtime/consumption, quality observations).</li>
+              <li><strong>Online-Only Guardrails:</strong> Financial posting, invoice issuance, batch completion, RBAC admin, and ledger reversals remain strictly online-only.</li>
+              <li><strong>Server Idempotency:</strong> <code>SyncIdempotencyRecord</code> enforces <code>@@unique([userId, idempotencyKey])</code> so retries never duplicate mutations.</li>
+              <li><strong>Conflict Resolution (<code>/sync</code>):</strong> Optimistic concurrency detects stale updates (<code>RECORD_MODIFIED</code>) and surfaces side-by-side resolution in <code>SyncCenterPage</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="case-callout">
+          <strong>Verified Status Transparency:</strong> The PWA build (<code>dist/sw.js</code>, <code>dist/manifest.webmanifest</code>), Dexie storage/queue unit tests, and backend sync conflict/idempotency logic are implemented and verified by automated Vitest suites. Live multi-device browser and physical mobile walkthroughs are documented as pending manual verification in <code>OFFLINE_ERP_IMPLEMENTATION_REPORT.md</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 9. TESTING & QA ═══ -->
+    <section class="case-section" id="testing">
+      <div class="container">
+        <p class="case-section-num">09 · Testing &amp; Engineering Quality</p>
+        <h2 class="section-title">Verified Checks &amp; Test Infrastructure</h2>
+        <p class="section-sub">Results directly observed from running commands against the current repository.</p>
+
+        <div class="case-table-wrap">
+          <table class="case-table">
+            <thead>
+              <tr>
+                <th>Verification Check</th>
+                <th>Scope</th>
+                <th>Observed Result</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Frontend Unit &amp; UI Tests</strong></td>
+                <td><code>@foodfactory/web</code> (Vitest + RTL + <code>fake-indexeddb</code>)</td>
+                <td>43 / 43 test files passed (157 / 157 tests passed)</td>
+                <td><span class="status-pill status-pill--done">Verified Passing</span></td>
+              </tr>
+              <tr>
+                <td><strong>Monorepo TypeScript Check</strong></td>
+                <td><code>pnpm typecheck</code> (API + Web <code>tsc --noEmit</code>)</td>
+                <td>0 TypeScript errors across both workspaces</td>
+                <td><span class="status-pill status-pill--done">Verified Passing</span></td>
+              </tr>
+              <tr>
+                <td><strong>Monorepo Linting</strong></td>
+                <td><code>pnpm lint</code> (ESLint 9 across API + Web)</td>
+                <td>0 errors (9 warnings in API, 5 warnings in Web)</td>
+                <td><span class="status-pill status-pill--done">Verified Passing</span></td>
+              </tr>
+              <tr>
+                <td><strong>Production Build</strong></td>
+                <td><code>pnpm build</code> (API <code>tsc</code> + Web Vite PWA build)</td>
+                <td>Compiled cleanly; generated <code>dist/sw.js</code> (25 precache entries)</td>
+                <td><span class="status-pill status-pill--done">Verified Passing</span></td>
+              </tr>
+              <tr>
+                <td><strong>Backend Integration Suite</strong></td>
+                <td><code>@foodfactory/api</code> (42 Vitest + Supertest files)</td>
+                <td>Authored for auth, sales, FEFO, BOM, costing, sync &amp; RBAC; requires live PostgreSQL instance to execute</td>
+                <td><span class="status-pill status-pill--partial">Requires Live DB</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 10. INDIVIDUAL CONTRIBUTIONS & STATUS ═══ -->
+    <section class="case-section" id="contributions">
+      <div class="container">
+        <p class="case-section-num">10 · Contributions &amp; Current Status</p>
+        <h2 class="section-title">Individual Ownership, Engineering Decisions &amp; Status</h2>
+
+        <div class="case-grid-2" id="status">
+          <div class="case-card">
+            <h3><i class="fas fa-user-check"></i> My Individual Contributions</h3>
+            <p>
+              Git history records <strong>214 commits</strong> authored by <strong>Somasri S</strong> as an individual internship project for the Centre for Digital Infrastructure, NIT Tiruchirappalli:
+            </p>
+            <ul class="case-list">
+              <li>Designed the 109-model PostgreSQL/Prisma schema, 27 migrations, and pitch/demo seeders.</li>
+              <li>Built the 20-module Express REST API, transactional inventory/sales/production services, and RBAC middleware.</li>
+              <li>Developed the React 18 + Vite PWA frontend, role-specific dashboards, Tamil/English i18n, and QR traceability views.</li>
+              <li>Engineered the Dexie/IndexedDB offline queue, idempotent sync endpoints, and 85 total test files (42 API + 43 Web).</li>
+            </ul>
+          </div>
+
+          <div class="case-card">
+            <h3><i class="fas fa-clipboard-check"></i> Implementation Status</h3>
+            <ul class="case-list">
+              <li><span class="status-pill status-pill--done">Completed</span> Core ERP backend (20 modules), RBAC, GST invoicing, FEFO inventory, BOM costing, and audit trails.</li>
+              <li><span class="status-pill status-pill--done">Completed</span> React + Vite PWA frontend, Command Center (<code>Ctrl + K</code>), Live Factory Pulse, TV Mode, and QR traceability.</li>
+              <li><span class="status-pill status-pill--done">Completed</span> Level-3 offline storage, operation queue, and backend sync/conflict APIs (verified by unit/integration tests).</li>
+              <li><span class="status-pill status-pill--partial">Pending Manual QA</span> Live multi-device browser/mobile offline walkthrough &amp; public cloud deployment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        &copy; 2026 Somasri S &mdash; <a href="index.html">Back to Portfolio</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/somasris/FoodFactoryERP" target="_blank" rel="noopener">FoodFactoryERP GitHub</a>
+      </p>
+      <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const primaryNav = document.getElementById('primary-nav');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      primaryNav.classList.toggle('open');
+    });
+    primaryNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        primaryNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  </script>
+</body>
+</html>

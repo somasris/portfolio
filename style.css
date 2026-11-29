@@ -714,6 +714,38 @@ code, pre { font-family: var(--font-mono); }
 .skill-item i {
   color: var(--accent);
   font-size: 0.98rem;
+  transition: transform var(--t);
+}
+.skill-item:hover i {
+  transform: scale(1.15);
+}
+.skills-connect-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+.skills-connect-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.skills-connect-node i { color: var(--accent); }
+.skills-connect-line {
+  flex: 1;
+  min-width: 24px;
+  height: 1px;
+  border-top: 1.5px dashed rgba(56, 189, 248, 0.35);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════

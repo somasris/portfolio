@@ -54,9 +54,12 @@
     .btn-primary{background:var(--accent);color:#040811}.btn-secondary{background:rgba(255,255,255,.04);color:var(--text);border-color:var(--border)}
     .hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding-top:20px;border-top:1px solid var(--border)}
     .hero-social-link{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:500;color:var(--text-muted)}
-    .dev-panel-wrap{position:relative}.dev-panel{background:rgba(13,20,36,.88);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+    .dev-panel-wrap{position:relative}.dev-symbol{position:absolute;width:38px;height:38px;display:grid;place-items:center}.dev-panel{background:rgba(13,20,36,.88);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
     .dev-panel-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border)}
+    .window-dots{display:flex;gap:6px}.window-dots span{width:10px;height:10px;border-radius:50%}
     .dev-panel-code{padding:20px 22px;font-family:var(--font-mono);font-size:.81rem;line-height:1.75;color:#cbd5e1;overflow-x:auto}
+    .scroll-indicator{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:44px;font-family:var(--font-mono);font-size:.7rem}
+    .scroll-mouse{width:22px;height:34px;border-radius:999px;border:1.5px solid rgba(148,163,184,.35);display:flex;justify-content:center;padding-top:6px}
     @media(max-width:1024px){.hero-grid{grid-template-columns:1fr}}
     @media(max-width:768px){.nav-toggle{display:grid}.header-cta,.primary-nav{display:none}.hero{padding:52px 0 44px}}
   </style>
@@ -77,7 +80,7 @@
   <!-- ═══ HEADER ═══ -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="Somasri S — Home">
+      <a class="brand" href="#home">
         <span class="brand-mark" aria-hidden="true">SS</span>
         <div class="brand-text">
           <span class="brand-name">Somasri S</span>

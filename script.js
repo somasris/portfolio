@@ -4,8 +4,11 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 // Activate async-loaded stylesheets without inline onload handlers (CSP-safe)
-document.querySelectorAll('link[data-async-css]').forEach((link) => {
-  link.media = 'all';
+// Scheduled via rAF to avoid forcing synchronous style recalc before initial measurements
+requestAnimationFrame(() => {
+  document.querySelectorAll('link[data-async-css]').forEach((link) => {
+    link.media = 'all';
+  });
 });
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -100,9 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(renderAtmo);
     };
     if ('requestIdleCallback' in window) {
-      requestIdleCallback(startAtmo, { timeout: 600 });
+      requestIdleCallback(startAtmo, { timeout: 1200 });
     } else {
-      setTimeout(startAtmo, 150);
+      setTimeout(startAtmo, 300);
     }
     window.addEventListener('resize', () => {
       resizeAtmo();

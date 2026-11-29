@@ -201,17 +201,17 @@ document.addEventListener('DOMContentLoaded', () => {
       stack: ['React', 'Node.js', 'Express.js', 'MySQL']
     },
     campuscare: {
-      eyebrow: '07 // CAMPUS OPERATIONS & SERVICE DESK',
-      title: 'CampusCare — Campus Service Management Platform',
-      summary: 'A unified digital service desk for campus administration enabling students to raise, track, and resolve service requests across maintenance, IT, and facility departments.',
-      contribution: 'Built the full-stack web platform including the student request portal, admin triage interface, real-time status notifications, and PostgreSQL service tracking.',
+      eyebrow: '07 // CAMPUS ITSM · TECHFEST HACKATHON WINNER',
+      title: 'CampusCare — Campus Help Desk & ITSM Platform',
+      summary: 'A full-stack IT Service Management (ITSM) pnpm monorepo for campus environments—managing IT support tickets, incidents, assets, SLAs, workflow automation, and role-based access with 30 Prisma models and 20 backend feature modules.',
+      contribution: 'Built in team collaboration (Snehan S, Rishabh M, Somasri S) for the TechFest Internal Hackathon at Bannari Amman Institute of Technology; contributed to the feature-based React/TypeScript frontend, Express 5 REST modules, and PostgreSQL/Prisma workflows.',
       features: [
-        'Multi-department service ticket creation and lifecycle tracking',
-        'Real-time status notifications and SLA escalation workflows',
-        'Admin triage dashboard with resolution metrics',
-        'Role-based access control for students, staff, and admins'
+        'End-to-end ticket, incident, asset, and SLA lifecycle management',
+        'Real-time updates via Socket.IO and VAPID web-push notifications',
+        'Granular Temporary Privilege Escalation (GTPE) and RBAC guards',
+        'Shared @campuscare/* workspace packages with Zod end-to-end validation'
       ],
-      stack: ['React', 'Node.js', 'Express.js', 'PostgreSQL']
+      stack: ['React 19', 'TypeScript', 'Express 5', 'Prisma 7', 'PostgreSQL', 'Socket.IO', 'Tailwind CSS 4']
     }
   };
 

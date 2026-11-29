@@ -1388,90 +1388,204 @@ code, pre { font-family: var(--font-mono); }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   EXPERIENCE & ACHIEVEMENTS (DARK TIMELINE)
+   ACHIEVEMENTS & HACKATHONS (DARK AWARD SHOWCASE)
    ═══════════════════════════════════════════════════════════════════════ */
-.timeline {
-  position: relative;
+.achievements-featured {
   display: grid;
-  gap: 20px;
-  padding-left: 28px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
 }
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: linear-gradient(to bottom, var(--cyan), rgba(37, 99, 235, 0.35), transparent);
-}
-.timeline-item {
+.achievement-hero-card {
   position: relative;
-  background: var(--bg-dark-card);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-lg);
-  padding: 24px 28px;
-  transition: transform var(--transition), border-color var(--transition);
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.92), rgba(7, 12, 24, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
-.timeline-item:hover {
-  transform: translateX(6px);
-  border-color: var(--border-dark-strong);
-}
-.timeline-item::before {
+.achievement-hero-card::before {
   content: "";
   position: absolute;
-  left: -27px;
-  top: 30px;
-  width: 12px;
-  height: 12px;
+  top: -80px;
+  right: -80px;
+  width: 240px;
+  height: 240px;
   border-radius: 50%;
-  background: var(--bg-dark);
-  border: 2.5px solid var(--cyan);
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.14), transparent 70%);
+  pointer-events: none;
 }
-.timeline-item--active::before {
-  background: var(--emerald);
-  border-color: var(--emerald);
-  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.2);
+.achievement-hero-card--win::before {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.16), transparent 70%);
 }
-.timeline-head {
+.achievement-hero-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 212, 255, 0.45);
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.7);
+}
+.achievement-top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 14px;
 }
-.timeline-badge {
+.trophy-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+.trophy-badge--gold {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+}
+.trophy-badge--emerald {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+.award-status-pill {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
-  padding: 4px 11px;
+  font-weight: 700;
+  padding: 5px 12px;
   border-radius: 999px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
-.badge--active { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
-.badge--completed { background: rgba(0, 212, 255, 0.12); color: var(--cyan); border: 1px solid rgba(0, 212, 255, 0.3); }
-.badge--finalist { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
-.badge--project { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border: 1px solid var(--border-dark); }
+.pill--winner { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.38); }
+.pill--podium { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.38); }
+.pill--finalist { background: rgba(0, 212, 255, 0.12); color: var(--cyan); border: 1px solid rgba(0, 212, 255, 0.32); }
+.pill--selected { background: rgba(124, 58, 237, 0.18); color: #c4b5fd; border: 1px solid rgba(124, 58, 237, 0.42); }
+.pill--qualifier { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid var(--border-dark); }
 
-.timeline-title {
-  font-size: 1.2rem;
+.achievement-title {
+  font-size: 1.38rem;
   font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.achievement-venue {
+  font-size: 0.9rem;
+  color: var(--cyan);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.achievement-desc {
+  font-size: 0.94rem;
+  color: var(--text-on-dark-muted);
+  line-height: 1.68;
+}
+.achievement-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.achievement-meta-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.achievement-meta-box small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  color: var(--text-on-dark-dim);
+  margin-bottom: 2px;
+}
+.achievement-meta-box strong {
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+.achievement-team {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.team-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-on-dark-dim);
+  text-transform: uppercase;
+}
+.team-chip {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-dark);
+  color: #e2e8f0;
+}
+.achievement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.achievements-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.achievement-card {
+  background: var(--bg-dark-card);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.achievement-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-dark-strong);
+}
+.achievement-card h3 {
+  font-size: 1.12rem;
   color: #fff;
   margin-bottom: 4px;
 }
-.timeline-org {
-  font-size: 0.92rem;
+.achievement-card-sub {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   color: var(--cyan);
-  font-weight: 500;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
-.timeline-desc {
-  font-size: 0.94rem;
+.achievement-card p {
+  font-size: 0.9rem;
   color: var(--text-on-dark-muted);
-  line-height: 1.65;
+  line-height: 1.62;
 }
+.achievement-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--cyan);
+  margin-top: 4px;
+}
+.achievement-card-link:hover { text-decoration: underline; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    EDUCATION (LIGHT EDITORIAL)
@@ -1951,8 +2065,12 @@ code, pre { font-family: var(--font-mono); }
   .flagship-grid,
   .edu-grid,
   .contact-grid,
-  .proj-card-split {
+  .proj-card-split,
+  .achievements-featured {
     grid-template-columns: 1fr;
+  }
+  .achievements-secondary-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .skill-cluster,
   .skill-cluster--wide {
@@ -1999,7 +2117,9 @@ code, pre { font-family: var(--font-mono); }
   .edu-stats-row,
   .form-row,
   .case-grid-2,
-  .case-grid-3 {
+  .case-grid-3,
+  .achievements-secondary-grid,
+  .achievement-meta-grid {
     grid-template-columns: 1fr;
   }
   .skill-cluster,

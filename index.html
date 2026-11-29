@@ -43,7 +43,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#achievements">Achievements</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -588,19 +588,20 @@
           <article class="proj-card proj-card--span-7 reveal" id="proj-campuscare">
             <div>
               <div class="proj-top">
-                <span class="proj-num">07 // CAMPUS OPERATIONS</span>
-                <span class="proj-domain-tag">Service Desk</span>
+                <span class="proj-num">07 // CAMPUS ITSM MONOREPO</span>
+                <span class="proj-domain-tag">TechFest Winner · Live</span>
               </div>
-              <h3 class="proj-title">CampusCare — Campus Service Management Platform</h3>
+              <h3 class="proj-title">CampusCare — Campus Help Desk &amp; ITSM Platform</h3>
               <p class="proj-desc">
-                A digital service desk for campus administration enabling students to raise, track, and resolve multi-department service requests — from facilities maintenance to IT support — with real-time escalation workflows and admin analytics.
+                A full-stack IT Service Management (ITSM) pnpm monorepo for campus support—managing tickets, incidents, assets, SLAs, workflow automation, and Granular Temporary Privilege Escalation (GTPE) across 30 Prisma models and 20 backend modules with real-time Socket.IO updates.
               </p>
             </div>
             <div class="proj-stack-light">
-              <span>React</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span>
+              <span>React 19</span><span>TypeScript</span><span>Express 5</span><span>Prisma 7</span><span>PostgreSQL</span><span>Socket.IO</span><span>Tailwind CSS 4</span>
             </div>
             <div class="proj-footer">
               <div class="proj-links">
+                <a href="https://bitcampuscare.vercel.app" target="_blank" rel="noopener" class="proj-link-btn"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
                 <a href="https://github.com/somasris" target="_blank" rel="noopener" class="proj-link-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
               </div>
               <button class="proj-detail-trigger" data-project-modal="campuscare" type="button">Case Details <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
@@ -611,81 +612,151 @@
       </div>
     </section>
 
-    <!-- ═══ 5. EXPERIENCE & ACHIEVEMENTS (DARK TIMELINE) ═══ -->
-    <section id="experience" class="section section--dark-alt bg-grid-dark" aria-labelledby="experience-heading">
+    <!-- ═══ 5. ACHIEVEMENTS & HACKATHONS (DARK AWARD SHOWCASE) ═══ -->
+    <section id="achievements" class="section section--dark-alt bg-grid-dark" aria-labelledby="achievements-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">04 // Experience &amp; Milestones</span>
-          <h2 id="experience-heading" class="section-title">Internships, Hackathons &amp; Engineering Impact</h2>
-          <p class="section-sub">A verified record of active roles, completed internship engineering, and competitive hackathon achievements.</p>
+          <span class="section-eyebrow">04 // Achievements &amp; Hackathons</span>
+          <h2 id="achievements-heading" class="section-title">Competitions, Podium Finishes &amp; Recognitions</h2>
+          <p class="section-sub">Verified hackathon wins, podium placements, finalist selections, and technical competition milestones.</p>
         </div>
 
-        <div class="timeline">
-          <article class="timeline-item timeline-item--active reveal">
-            <div class="timeline-head">
-              <span class="timeline-badge badge--active">Active Internship</span>
+        <!-- Featured Podium & Win Cards -->
+        <div class="achievements-featured">
+
+          <!-- HackZen 2.0 -->
+          <article class="achievement-hero-card reveal">
+            <div>
+              <div class="achievement-top">
+                <div class="trophy-badge trophy-badge--gold" aria-hidden="true">
+                  <i class="fas fa-medal"></i>
+                </div>
+                <span class="award-status-pill pill--podium"><i class="fas fa-award" aria-hidden="true"></i> 3rd Place</span>
+              </div>
+
+              <h3 class="achievement-title">HackZen 2.0 — Computer Vision Hackathon</h3>
+              <p class="achievement-venue">Bannari Amman Institute of Technology · Dept. of AI &amp; Data Science</p>
+              <p class="achievement-desc">
+                Secured 3rd Place in the Computer Vision category at HackZen 2.0, organised with support from the Department of Artificial Intelligence and Data Science.
+              </p>
             </div>
-            <h3 class="timeline-title">AI Intern</h3>
-            <p class="timeline-org">FlyRank AI</p>
-            <p class="timeline-desc">
-              Contributing to applied AI engineering and intelligent web application workflows as an active AI Intern.
-            </p>
+
+            <div class="achievement-meta-grid">
+              <div class="achievement-meta-box">
+                <small>Event Date</small>
+                <strong>October 16, 2026</strong>
+              </div>
+              <div class="achievement-meta-box">
+                <small>Category</small>
+                <strong>Computer Vision</strong>
+              </div>
+            </div>
+
+            <div class="achievement-team">
+              <span class="team-label">Team:</span>
+              <span class="team-chip">Somasri S.</span>
+              <span class="team-chip">Snehan S.</span>
+              <span class="team-chip">Rishabh Rangaraj</span>
+            </div>
+
+            <div class="achievement-actions">
+              <a href="https://lnkd.in/p/g7prJ3e8" target="_blank" rel="noopener" class="btn btn-primary">
+                <i class="fab fa-linkedin" aria-hidden="true"></i> View Achievement Post
+              </a>
+            </div>
           </article>
 
-          <article class="timeline-item reveal">
-            <div class="timeline-head">
-              <span class="timeline-badge badge--completed">Completed Internship Project</span>
+          <!-- TechFest Internal Hackathon -->
+          <article class="achievement-hero-card achievement-hero-card--win reveal">
+            <div>
+              <div class="achievement-top">
+                <div class="trophy-badge trophy-badge--emerald" aria-hidden="true">
+                  <i class="fas fa-trophy"></i>
+                </div>
+                <span class="award-status-pill pill--winner"><i class="fas fa-crown" aria-hidden="true"></i> Hackathon Winner</span>
+              </div>
+
+              <h3 class="achievement-title">TechFest — Internal College Hackathon</h3>
+              <p class="achievement-venue">Bannari Amman Institute of Technology · Winning Project: CampusCare</p>
+              <p class="achievement-desc">
+                Won the TechFest internal hackathon by building <strong>CampusCare</strong>—solving fragmented campus IT support with a structured ITSM platform featuring ticket lifecycles, SLA automation, real-time notifications, and granular privilege escalation.
+              </p>
             </div>
-            <h3 class="timeline-title">FoodFactoryERP — Full-Stack Software Engineering</h3>
-            <p class="timeline-org">Centre for Digital Infrastructure, NIT Tiruchirappalli</p>
-            <p class="timeline-desc">
-              Architected and built an enterprise-grade food manufacturing ERP platform (214 commits, 109 Prisma models, 20 backend API modules, transactional Sales-to-Cash, FEFO inventory, BOM production, RBAC, and Level-3 offline PWA sync).
-            </p>
+
+            <div class="achievement-meta-grid">
+              <div class="achievement-meta-box">
+                <small>Winning Project</small>
+                <strong>CampusCare (ITSM)</strong>
+              </div>
+              <div class="achievement-meta-box">
+                <small>My Contribution</small>
+                <strong>Frontend, API &amp; DB</strong>
+              </div>
+            </div>
+
+            <div class="achievement-team">
+              <span class="team-label">Team:</span>
+              <span class="team-chip">Snehan S (Lead)</span>
+              <span class="team-chip">Rishabh M</span>
+              <span class="team-chip">Somasri S</span>
+            </div>
+
+            <div class="achievement-actions">
+              <a href="#proj-campuscare" class="btn btn-primary">
+                <i class="fas fa-code-branch" aria-hidden="true"></i> Explore CampusCare
+              </a>
+              <a href="https://bitcampuscare.vercel.app" target="_blank" rel="noopener" class="btn btn-secondary">
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo
+              </a>
+            </div>
           </article>
 
-          <article class="timeline-item reveal">
-            <div class="timeline-head">
-              <span class="timeline-badge badge--finalist">Hackathon Finalist</span>
+        </div>
+
+        <!-- Other Verified Competitions & Selections -->
+        <div class="achievements-secondary-grid">
+
+          <article class="achievement-card reveal">
+            <div>
+              <div class="achievement-top" style="margin-bottom:14px;">
+                <span class="award-status-pill pill--finalist">Finalist</span>
+              </div>
+              <h3>Samhita Hackathon</h3>
+              <p class="achievement-card-sub">Project: PrivaSight</p>
+              <p>
+                Selected as a finalist for developing PrivaSight, a privacy-preserving healthcare machine learning framework combining differential privacy and federated learning.
+              </p>
             </div>
-            <h3 class="timeline-title">PrivaSight — Privacy-Preserving Healthcare ML</h3>
-            <p class="timeline-org">Hackathon Finalist Achievement</p>
-            <p class="timeline-desc">
-              Recognized as a finalist for building a privacy-preserving healthcare machine learning framework combining differential privacy and federated learning to protect sensitive patient data.
-            </p>
+            <a href="#proj-privasight" class="achievement-card-link">View PrivaSight <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="timeline-item reveal">
-            <div class="timeline-head">
-              <span class="timeline-badge badge--finalist">Hackathon Finalist</span>
+          <article class="achievement-card reveal">
+            <div>
+              <div class="achievement-top" style="margin-bottom:14px;">
+                <span class="award-status-pill pill--selected">Internship Selected</span>
+              </div>
+              <h3>Razorpay AI Buildathon 2026</h3>
+              <p class="achievement-card-sub">Project: REVIVE AI</p>
+              <p>
+                Earned an internship selection through Razorpay AI Buildathon 2026 for building REVIVE AI, an AI-powered FinTech revenue recovery and churn prediction agent.
+              </p>
             </div>
-            <h3 class="timeline-title">REVIVE AI — FinTech Revenue Recovery Agent</h3>
-            <p class="timeline-org">Hackathon Finalist Achievement</p>
-            <p class="timeline-desc">
-              Selected as a finalist for designing and prototyping an AI-powered FinTech agent that predicts churn patterns and surfaces automated revenue recovery workflows.
-            </p>
+            <a href="#proj-revive" class="achievement-card-link">View REVIVE AI <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="timeline-item reveal">
-            <div class="timeline-head">
-              <span class="timeline-badge badge--project">Technical Project</span>
+          <article class="achievement-card reveal">
+            <div>
+              <div class="achievement-top" style="margin-bottom:14px;">
+                <span class="award-status-pill pill--qualifier">First-Round Qualifier</span>
+              </div>
+              <h3>Iter(y)X</h3>
+              <p class="achievement-card-sub">Project: Intelligent Coding Mentor</p>
+              <p>
+                Qualified through the first round of Iter(y)X with Intelligent Coding Mentor, an AI-assisted developer learning and code guidance solution.
+              </p>
             </div>
-            <h3 class="timeline-title">QiBR QGate — Alteryx-to-Python Converter</h3>
-            <p class="timeline-org">Independent Engineering Project</p>
-            <p class="timeline-desc">
-              Built an AST-based code translation engine converting Alteryx XML workflow definitions into executable Python scripts to accelerate data engineering migrations.
-            </p>
           </article>
 
-          <article class="timeline-item reveal">
-            <div class="timeline-head">
-              <span class="timeline-badge badge--project">Academic Project</span>
-            </div>
-            <h3 class="timeline-title">AIRE — APAAR ID Student Data Platform</h3>
-            <p class="timeline-org">Bannari Amman Institute of Technology</p>
-            <p class="timeline-desc">
-              Engineered a full-stack academic data management platform integrating government-linked APAAR student identifiers with institutional credit tracking.
-            </p>
-          </article>
         </div>
       </div>
     </section>

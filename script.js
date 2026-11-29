@@ -360,9 +360,13 @@ document.addEventListener('DOMContentLoaded', () => {
   erpTabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.erpTab;
-      erpTabBtns.forEach(b => b.classList.remove('active'));
+      erpTabBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       erpPanels.forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
       const panel = document.getElementById(`erp-panel-${target}`);
       if (panel) panel.classList.add('active');
     });

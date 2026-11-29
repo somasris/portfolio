@@ -144,7 +144,7 @@
               <a class="hero-social-link" href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener" aria-label="LinkedIn">
                 <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg> LinkedIn
               </a>
-              <a class="hero-social-link" href="mailto:somasri7300@gmail.com" aria-label="Email">
+              <a class="hero-social-link" href="mailto:somasri7300@gmail.com">
                 <svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg> somasri7300@gmail.com
               </a>
             </div>
@@ -197,7 +197,7 @@
         <div class="about-grid">
           <aside class="about-tech-panel reveal" aria-label="Technical architecture illustration">
             <div class="about-tech-canvas">
-              <svg viewBox="0 0 360 300" width="100%" height="auto" role="img" aria-label="Abstract software architecture and AI systems topology">
+              <svg viewBox="0 0 360 300" width="360" height="300" role="img" aria-label="Abstract software architecture and AI systems topology">
                 <defs>
                   <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
@@ -272,7 +272,7 @@
 
             <div class="about-ecosystem-box" aria-label="Connected development ecosystem">
               <p class="about-ecosystem-label">Development Ecosystem</p>
-              <svg viewBox="0 0 640 76" width="100%" height="auto" role="img" aria-label="Frontend connected to API Services, PostgreSQL Database, and Applied AI">
+              <svg viewBox="0 0 640 76" width="640" height="76" role="img" aria-label="Frontend connected to API Services, PostgreSQL Database, and Applied AI">
                 <rect x="6" y="14" width="132" height="48" rx="8" fill="#0b1222" stroke="rgba(56,189,248,0.35)"/>
                 <text x="72" y="36" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Space Grotesk, sans-serif">Frontend UI</text>
                 <text x="72" y="51" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace">React · Next · RN</text>
@@ -462,14 +462,14 @@
               <div class="erp-preview-bar">
                 <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                 <div class="erp-preview-tabs" role="tablist" aria-label="ERP Workflow Tabs">
-                  <button class="erp-tab-btn active" data-erp-tab="sales" type="button">Sales-to-Cash</button>
-                  <button class="erp-tab-btn" data-erp-tab="fefo" type="button">FEFO &amp; QC</button>
-                  <button class="erp-tab-btn" data-erp-tab="offline" type="button">Offline Sync</button>
+                  <button class="erp-tab-btn active" id="erp-tab-sales" role="tab" aria-selected="true" aria-controls="erp-panel-sales" data-erp-tab="sales" type="button">Sales-to-Cash</button>
+                  <button class="erp-tab-btn" id="erp-tab-fefo" role="tab" aria-selected="false" aria-controls="erp-panel-fefo" data-erp-tab="fefo" type="button">FEFO &amp; QC</button>
+                  <button class="erp-tab-btn" id="erp-tab-offline" role="tab" aria-selected="false" aria-controls="erp-panel-offline" data-erp-tab="offline" type="button">Offline Sync</button>
                 </div>
               </div>
 
               <div class="erp-preview-body">
-                <div class="erp-panel active" id="erp-panel-sales">
+                <div class="erp-panel active" id="erp-panel-sales" role="tabpanel" aria-labelledby="erp-tab-sales">
                   <div class="erp-kpi-row">
                     <div class="erp-kpi"><small>Roles</small><strong>5 RBAC</strong></div>
                     <div class="erp-kpi"><small>GST Engine</small><strong>5 / 12 / 18%</strong></div>
@@ -482,7 +482,7 @@
                   </div>
                 </div>
 
-                <div class="erp-panel" id="erp-panel-fefo">
+                <div class="erp-panel" id="erp-panel-fefo" role="tabpanel" aria-labelledby="erp-tab-fefo">
                   <div class="erp-kpi-row">
                     <div class="erp-kpi"><small>Traceability</small><strong>QR Batch</strong></div>
                     <div class="erp-kpi"><small>Allocation</small><strong>FEFO Order</strong></div>
@@ -495,7 +495,7 @@
                   </div>
                 </div>
 
-                <div class="erp-panel" id="erp-panel-offline">
+                <div class="erp-panel" id="erp-panel-offline" role="tabpanel" aria-labelledby="erp-tab-offline">
                   <div class="erp-kpi-row">
                     <div class="erp-kpi"><small>Client DB</small><strong>Dexie / IDB</strong></div>
                     <div class="erp-kpi"><small>Partitioning</small><strong>Per User</strong></div>

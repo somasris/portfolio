@@ -649,24 +649,29 @@ main, .site-footer {
   gap: 48px;
   align-items: start;
 }
-.about-portrait-card {
+.about-tech-panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: 20px;
 }
-.about-portrait-wrap {
+.about-tech-canvas {
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  overflow: hidden;
-  aspect-ratio: 4 / 4.3;
-  background: #0f172a;
+  padding: 16px;
   margin-bottom: 14px;
 }
-.about-portrait-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+.tech-orbit-slow {
+  transform-origin: 180px 150px;
+  animation: orbitSpin 28s linear infinite;
+}
+.tech-orbit-reverse {
+  transform-origin: 180px 150px;
+  animation: orbitSpin 20s linear infinite reverse;
+}
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
 }
 .about-caption {
   display: flex;
@@ -1332,14 +1337,25 @@ main, .site-footer {
   align-items: center;
   gap: 16px;
 }
-.edu-logo {
+.edu-monogram {
   width: 56px;
   height: 56px;
   border-radius: 12px;
-  background: #fff;
-  padding: 5px;
-  object-fit: contain;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
   flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+.edu-monogram--sm {
+  width: 46px;
+  height: 46px;
+  font-size: 0.68rem;
 }
 .edu-year {
   display: inline-block;
@@ -1388,14 +1404,6 @@ main, .site-footer {
   display: flex;
   align-items: center;
   gap: 14px;
-}
-.edu-mini-card img {
-  width: 46px;
-  height: 46px;
-  border-radius: 10px;
-  background: #fff;
-  padding: 4px;
-  object-fit: contain;
 }
 .edu-mini-card h4 { font-size: 1rem; margin-bottom: 2px; }
 .edu-mini-card p { font-size: 0.84rem; color: var(--text-muted); }

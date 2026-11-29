@@ -152,9 +152,47 @@
         </div>
 
         <div class="about-grid">
-          <aside class="about-portrait-card reveal">
-            <div class="about-portrait-wrap">
-              <img src="mee.jpg" alt="Portrait of Somasri S" width="400" height="430" loading="lazy" />
+          <aside class="about-tech-panel reveal" aria-label="Technical architecture illustration">
+            <div class="about-tech-canvas">
+              <svg viewBox="0 0 360 300" width="100%" height="auto" role="img" aria-label="Abstract software architecture and AI systems topology">
+                <defs>
+                  <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="180" cy="150" r="118" fill="url(#coreGlow)"/>
+                <circle cx="180" cy="150" r="106" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="1" stroke-dasharray="4 6" class="tech-orbit-slow"/>
+                <circle cx="180" cy="150" r="74" fill="none" stroke="rgba(52,211,153,0.22)" stroke-width="1" stroke-dasharray="6 8" class="tech-orbit-reverse"/>
+
+                <!-- Signal Connectors -->
+                <line x1="180" y1="150" x2="72" y2="62" stroke="#38bdf8" stroke-width="1.4" class="flow-dash"/>
+                <line x1="180" y1="150" x2="288" y2="62" stroke="#38bdf8" stroke-width="1.4" class="flow-dash"/>
+                <line x1="180" y1="150" x2="72" y2="238" stroke="#34d399" stroke-width="1.4" class="flow-dash"/>
+                <line x1="180" y1="150" x2="288" y2="238" stroke="#34d399" stroke-width="1.4" class="flow-dash"/>
+
+                <!-- Peripheral System Nodes -->
+                <rect x="24" y="40" width="96" height="44" rx="8" fill="#0b1222" stroke="rgba(56,189,248,0.4)"/>
+                <text x="72" y="60" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="600" font-family="Space Grotesk, sans-serif">CLIENT UI</text>
+                <text x="72" y="74" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-family="JetBrains Mono, monospace">React · Next</text>
+
+                <rect x="240" y="40" width="96" height="44" rx="8" fill="#0b1222" stroke="rgba(56,189,248,0.4)"/>
+                <text x="288" y="60" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="600" font-family="Space Grotesk, sans-serif">API CORE</text>
+                <text x="288" y="74" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-family="JetBrains Mono, monospace">Node · Express</text>
+
+                <rect x="24" y="216" width="96" height="44" rx="8" fill="#0b1222" stroke="rgba(52,211,153,0.4)"/>
+                <text x="72" y="236" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="600" font-family="Space Grotesk, sans-serif">DATA STORE</text>
+                <text x="72" y="250" text-anchor="middle" fill="#34d399" font-size="8.5" font-family="JetBrains Mono, monospace">PostgreSQL</text>
+
+                <rect x="240" y="216" width="96" height="44" rx="8" fill="#0b1222" stroke="rgba(52,211,153,0.4)"/>
+                <text x="288" y="236" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="600" font-family="Space Grotesk, sans-serif">APPLIED AI</text>
+                <text x="288" y="250" text-anchor="middle" fill="#34d399" font-size="8.5" font-family="JetBrains Mono, monospace">Python · ML</text>
+
+                <!-- Central Core -->
+                <rect x="122" y="122" width="116" height="56" rx="12" fill="#070b14" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="180" y="147" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="700" font-family="Space Grotesk, sans-serif">SYSTEMS</text>
+                <text x="180" y="164" text-anchor="middle" fill="#38bdf8" font-size="9" font-family="JetBrains Mono, monospace">FULL-STACK · AI</text>
+              </svg>
             </div>
             <div class="about-caption">
               <strong>Somasri S</strong>
@@ -741,7 +779,7 @@
           <div class="edu-grid">
           <article class="edu-card reveal">
             <div class="edu-top">
-              <img src="bit.jpeg" alt="Bannari Amman Institute of Technology logo" class="edu-logo" width="56" height="56" onerror="this.style.display='none'" />
+              <span class="edu-monogram" aria-hidden="true">B.TECH</span>
               <div>
                 <span class="edu-year">2025 – 2029</span>
                 <h3>B.Tech — Information Technology</h3>
@@ -768,7 +806,7 @@
 
           <div class="edu-secondary-stack reveal">
             <article class="edu-mini-card">
-              <img src="sghss.jpeg" alt="Shri Ganga Higher Secondary School logo" width="46" height="46" onerror="this.style.display='none'" />
+              <span class="edu-monogram edu-monogram--sm" aria-hidden="true">12TH</span>
               <div>
                 <h4>Higher Secondary — 12th</h4>
                 <p>Shri Ganga Higher Secondary School (2024 – 2025)</p>
@@ -777,7 +815,7 @@
             </article>
 
             <article class="edu-mini-card">
-              <img src="sgm.jpeg" alt="Shri Ganga Matriculation School logo" width="46" height="46" onerror="this.style.display='none'" />
+              <span class="edu-monogram edu-monogram--sm" aria-hidden="true">10TH</span>
               <div>
                 <h4>Secondary — 10th</h4>
                 <p>Shri Ganga Matriculation School (2022 – 2023)</p>

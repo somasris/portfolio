@@ -21,6 +21,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
   <!-- ═══ HEADER ═══ -->
   <header class="site-header" id="top">
@@ -59,50 +60,58 @@
 
     <!-- ═══ 01. HOME ═══ -->
     <section id="home" class="hero" aria-labelledby="home-heading">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-status">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            AI Intern @ FlyRank AI
-          </div>
-
-          <h1 id="home-heading" class="hero-title">Somasri S.</h1>
-          <p class="hero-role">Full-Stack Developer · Building Intelligent &amp; Scalable Web Applications</p>
-
-          <p class="hero-desc">
-            Information Technology student at Bannari Amman Institute of Technology focused on full-stack web engineering, transactional database design, and applied AI systems.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
-              <i class="fas fa-code-branch" aria-hidden="true"></i> View Projects
-            </a>
-            <a class="btn btn-secondary" href="resume.pdf" target="_blank" rel="noopener" download>
-              <i class="fas fa-download" aria-hidden="true"></i> Download Resume
-            </a>
-          </div>
-
-          <div class="hero-links">
-            <a class="hero-social-link" href="https://github.com/somasris" target="_blank" rel="noopener" aria-label="GitHub">
-              <i class="fab fa-github" aria-hidden="true"></i> GitHub
-            </a>
-            <a class="hero-social-link" href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
-            </a>
-            <a class="hero-social-link" href="mailto:somasri7300@gmail.com" aria-label="Email">
-              <i class="fas fa-envelope" aria-hidden="true"></i> somasri7300@gmail.com
-            </a>
-          </div>
-        </div>
-
-        <aside class="dev-panel" aria-label="Developer profile specification">
-          <div class="dev-panel-top">
-            <div class="window-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-status hero-stagger hero-stagger-1">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              AI Intern @ FlyRank AI
             </div>
-            <span class="dev-panel-file">profile.ts</span>
+
+            <h1 id="home-heading" class="hero-title hero-stagger hero-stagger-2">
+              <span class="hero-title-accent">Somasri S.</span>
+            </h1>
+            <p class="hero-role hero-stagger hero-stagger-3">Full-Stack Developer · Building Intelligent &amp; Scalable Web Applications</p>
+
+            <p class="hero-desc hero-stagger hero-stagger-4">
+              Information Technology student at Bannari Amman Institute of Technology focused on full-stack web engineering, transactional database design, and applied AI systems.
+            </p>
+
+            <div class="hero-actions hero-stagger hero-stagger-5">
+              <a class="btn btn-primary" href="#projects">
+                <i class="fas fa-code-branch" aria-hidden="true"></i> View Projects
+              </a>
+              <a class="btn btn-secondary" href="resume.pdf" target="_blank" rel="noopener" download>
+                <i class="fas fa-download" aria-hidden="true"></i> Download Resume
+              </a>
+            </div>
+
+            <div class="hero-links hero-stagger hero-stagger-6">
+              <a class="hero-social-link" href="https://github.com/somasris" target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+              </a>
+              <a class="hero-social-link" href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+              </a>
+              <a class="hero-social-link" href="mailto:somasri7300@gmail.com" aria-label="Email">
+                <i class="fas fa-envelope" aria-hidden="true"></i> somasri7300@gmail.com
+              </a>
+            </div>
           </div>
-          <div class="dev-panel-code">
+
+          <div class="dev-panel-wrap hero-stagger hero-stagger-3">
+            <span class="dev-symbol dev-symbol--1" aria-hidden="true"><i class="devicon-typescript-plain"></i></span>
+            <span class="dev-symbol dev-symbol--2" aria-hidden="true"><i class="devicon-react-original"></i></span>
+            <span class="dev-symbol dev-symbol--3" aria-hidden="true"><i class="devicon-postgresql-plain"></i></span>
+
+            <aside class="dev-panel" aria-label="Developer profile specification">
+              <div class="dev-panel-top">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="dev-panel-file">profile.ts</span>
+              </div>
+              <div class="dev-panel-code">
 <span class="code-line"><span class="c-kw">const</span> <span class="c-fn">developer</span> = {</span>
 <span class="code-line">  <span class="c-prop">name</span>: <span class="c-str">"Somasri S."</span>,</span>
 <span class="code-line">  <span class="c-prop">role</span>: <span class="c-str">"Full-Stack Developer"</span>,</span>
@@ -114,8 +123,15 @@
 <span class="code-line">    <span class="c-str">"Applied AI &amp; Offline-First Systems"</span></span>
 <span class="code-line">  ]</span>
 <span class="code-line">};</span>
+              </div>
+            </aside>
           </div>
-        </aside>
+        </div>
+
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+          <span class="scroll-mouse" aria-hidden="true"><span class="scroll-wheel"></span></span>
+          <span>Scroll</span>
+        </a>
       </div>
     </section>
 
@@ -163,6 +179,33 @@
                 <span>Primary Stack</span>
                 <strong>TypeScript · React · Node · Python</strong>
               </div>
+            </div>
+
+            <div class="about-ecosystem-box" aria-label="Connected development ecosystem">
+              <p class="about-ecosystem-label">Development Ecosystem</p>
+              <svg viewBox="0 0 640 76" width="100%" height="auto" role="img" aria-label="Frontend connected to API Services, PostgreSQL Database, and Applied AI">
+                <rect x="6" y="14" width="132" height="48" rx="8" fill="#0b1222" stroke="rgba(56,189,248,0.35)"/>
+                <text x="72" y="36" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Space Grotesk, sans-serif">Frontend UI</text>
+                <text x="72" y="51" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace">React · Next · RN</text>
+
+                <line x1="138" y1="38" x2="174" y2="38" stroke="#38bdf8" stroke-width="1.5" class="flow-dash"/>
+
+                <rect x="174" y="14" width="132" height="48" rx="8" fill="#0b1222" stroke="rgba(56,189,248,0.35)"/>
+                <text x="240" y="36" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Space Grotesk, sans-serif">API &amp; Logic</text>
+                <text x="240" y="51" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace">Node · Express</text>
+
+                <line x1="306" y1="38" x2="342" y2="38" stroke="#38bdf8" stroke-width="1.5" class="flow-dash"/>
+
+                <rect x="342" y="14" width="132" height="48" rx="8" fill="#0b1222" stroke="rgba(56,189,248,0.35)"/>
+                <text x="408" y="36" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Space Grotesk, sans-serif">Data Layer</text>
+                <text x="408" y="51" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono, monospace">PostgreSQL · SQL</text>
+
+                <line x1="474" y1="38" x2="508" y2="38" stroke="#34d399" stroke-width="1.5" class="flow-dash"/>
+
+                <rect x="508" y="14" width="126" height="48" rx="8" fill="#0b1222" stroke="rgba(52,211,153,0.4)"/>
+                <text x="571" y="36" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Space Grotesk, sans-serif">Applied AI</text>
+                <text x="571" y="51" text-anchor="middle" fill="#34d399" font-size="9.5" font-family="JetBrains Mono, monospace">Python · Agents</text>
+              </svg>
             </div>
           </div>
         </div>

@@ -5,6 +5,20 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+  /* ── 0. Desktop Cursor Glow ── */
+  const cursorGlow = document.getElementById('cursor-glow');
+  if (cursorGlow && !prefersReducedMotion && isFinePointer) {
+    window.addEventListener('pointermove', (e) => {
+      cursorGlow.style.opacity = '1';
+      cursorGlow.style.left = `${e.clientX}px`;
+      cursorGlow.style.top = `${e.clientY}px`;
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => {
+      cursorGlow.style.opacity = '0';
+    });
+  }
 
   /* ── 1. Mobile Navigation ── */
   const navToggle = document.getElementById('nav-toggle');

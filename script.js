@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentRgb = [56, 189, 248];
     let targetRgb = [56, 189, 248];
 
-    const particleCount = isMobile ? 22 : 52;
+    const particleCount = isMobile ? 14 : 44;
     const particles = [];
     const trails = [];
 
@@ -85,12 +85,20 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    resizeAtmo();
-    initParticles();
+    const startAtmo = () => {
+      resizeAtmo();
+      initParticles();
+      requestAnimationFrame(renderAtmo);
+    };
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(startAtmo, { timeout: 600 });
+    } else {
+      setTimeout(startAtmo, 150);
+    }
     window.addEventListener('resize', () => {
       resizeAtmo();
       initParticles();
-    });
+    }, { passive: true });
 
     if (isFinePointer) {
       window.addEventListener('pointermove', (e) => {
@@ -203,7 +211,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       requestAnimationFrame(renderAtmo);
     }
-    requestAnimationFrame(renderAtmo);
   }
 
   /* ── 1. Mobile Navigation ── */

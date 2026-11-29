@@ -149,7 +149,7 @@ code, pre { font-family: var(--font-mono); }
 .aurora-wave {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
+  filter: blur(48px);
   opacity: 0.42;
   will-change: transform;
 }
@@ -462,18 +462,21 @@ main, .site-footer {
   z-index: 2;
 }
 .hero-stagger {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: heroEnter 0.65s var(--ease) forwards;
+  opacity: 1;
 }
-.hero-stagger-1 { animation-delay: 0.05s; }
-.hero-stagger-2 { animation-delay: 0.14s; }
-.hero-stagger-3 { animation-delay: 0.22s; }
-.hero-stagger-4 { animation-delay: 0.30s; }
-.hero-stagger-5 { animation-delay: 0.38s; }
-.hero-stagger-6 { animation-delay: 0.46s; }
-@keyframes heroEnter {
-  to { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stagger-3,
+  .hero-stagger-5,
+  .hero-stagger-6 {
+    animation: heroSlide 0.45s var(--ease) both;
+  }
+  .hero-stagger-3 { animation-delay: 0.04s; }
+  .hero-stagger-5 { animation-delay: 0.08s; }
+  .hero-stagger-6 { animation-delay: 0.12s; }
+}
+@keyframes heroSlide {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
 }
 .hero-title-accent {
   background: linear-gradient(120deg, #f8fafc 20%, var(--accent) 65%, #7dd3fc 100%);
@@ -1657,8 +1660,16 @@ main, .site-footer {
 
 @media (max-width: 768px) {
   .aurora-wave {
-    filter: blur(54px);
-    opacity: 0.34;
+    filter: none;
+    opacity: 0.45;
+  }
+  .aurora-wave--3,
+  .ambient-noise {
+    display: none;
+  }
+  main > section:not(#home) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
   }
   .section { padding: 68px 0; }
   .nav-toggle { display: grid; }

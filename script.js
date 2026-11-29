@@ -12,18 +12,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-  /* ── 0. Desktop Cursor Glow ── */
+  /* ── 0. Desktop Cursor Glow (composited transform via rAF) ── */
   const cursorGlow = document.getElementById('cursor-glow');
   if (cursorGlow && !prefersReducedMotion && isFinePointer) {
+    let glowX = 0, glowY = 0, glowRaf = 0;
     window.addEventListener('pointermove', (e) => {
-      cursorGlow.style.opacity = '1';
-      cursorGlow.style.left = `${e.clientX}px`;
-      cursorGlow.style.top = `${e.clientY}px`;
+      glowX = e.clientX;
+      glowY = e.clientY;
+      if (!glowRaf) {
+        glowRaf = requestAnimationFrame(() => {
+          glowRaf = 0;
+          cursorGlow.style.opacity = '1';
+          cursorGlow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
+        });
+      }
     }, { passive: true });
     document.addEventListener('mouseleave', () => {
       cursorGlow.style.opacity = '0';
     });
   }
+
+  /* ── Shared Section Palette & Layout Cache (avoids forced reflows on scroll) ── */
+  let targetRgb = [56, 189, 248];
+  const sectionPalettes = {
+    home: [56, 189, 248],         // Sky Cyan
+    about: [99, 102, 241],        // Indigo
+    skills: [56, 189, 248],       // Cyan Constellation
+    projects: [52, 211, 153],     // Emerald Tech
+    achievements: [251, 191, 36], // Warm Gold Accent
+    education: [56, 189, 248],    // Sky
+    contact: [52, 211, 153]       // Emerald Closing
+  };
+  let scrollFactor = 0;
 
   /* ── 0b. Global Interactive Atmosphere Canvas (Particles, Network, Light Trails, Section-Aware Palette) ── */
   const atmoCanvas = document.getElementById('atmosphere-canvas');
@@ -33,19 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let width = 0, height = 0;
     let pointer = { x: null, y: null };
     let isTabVisible = !document.hidden;
-    let scrollFactor = 0;
 
-    const sectionPalettes = {
-      home: [56, 189, 248],         // Sky Cyan
-      about: [99, 102, 241],        // Indigo
-      skills: [56, 189, 248],       // Cyan Constellation
-      projects: [52, 211, 153],     // Emerald Tech
-      achievements: [251, 191, 36], // Warm Gold Accent
-      education: [56, 189, 248],    // Sky
-      contact: [52, 211, 153]       // Emerald Closing
-    };
     let currentRgb = [56, 189, 248];
-    let targetRgb = [56, 189, 248];
 
     const particleCount = isMobile ? 14 : 44;
     const particles = [];
@@ -114,18 +123,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('visibilitychange', () => {
       isTabVisible = !document.hidden;
     });
-
-    window.addEventListener('scroll', () => {
-      scrollFactor = window.scrollY * 0.04;
-      const secs = document.querySelectorAll('main section[id]');
-      let activeId = 'home';
-      secs.forEach(s => {
-        if (window.scrollY >= s.offsetTop - window.innerHeight * 0.45) {
-          activeId = s.id;
-        }
-      });
-      if (sectionPalettes[activeId]) targetRgb = sectionPalettes[activeId];
-    }, { passive: true });
 
     function renderAtmo() {
       if (isTabVisible && ctx) {
@@ -240,34 +237,67 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── 2. Header Scroll State, Scroll Progress & Active Section Spy ── */
+  /* ── 2. Header Scroll State, Scroll Progress & Active Section Spy (Reflow-Free) ── */
   const header = document.querySelector('.site-header');
   const progressBar = document.getElementById('scroll-progress');
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.primary-nav a[href^="#"]');
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const navLinks = [...document.querySelectorAll('.primary-nav a[href^="#"]')];
 
-  function handleScroll() {
+  let cachedDocHeight = 0;
+  let cachedWinHeight = window.innerHeight;
+  let cachedSections = [];
+  let scrollRaf = 0;
+
+  function measureLayout() {
+    // Batch all DOM reads together before any writes
+    cachedWinHeight = window.innerHeight;
+    cachedDocHeight = Math.max(document.documentElement.scrollHeight - cachedWinHeight, 1);
+    cachedSections = sections.map(sec => ({ id: sec.id, top: sec.offsetTop }));
+  }
+
+  function applyScrollVisuals() {
+    scrollRaf = 0;
     const scrollY = window.scrollY;
+    scrollFactor = scrollY * 0.04;
+
     if (header) header.classList.toggle('scrolled', scrollY > 12);
 
-    if (progressBar) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min((scrollY / docHeight) * 100, 100) : 0;
-      progressBar.style.width = `${progress}%`;
+    if (progressBar && cachedDocHeight > 0) {
+      const ratio = Math.min(Math.max(scrollY / cachedDocHeight, 0), 1);
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
-    if (sections.length && navLinks.length) {
-      let currentId = '';
-      sections.forEach(sec => {
-        if (scrollY >= sec.offsetTop - 130) currentId = sec.id;
-      });
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
-      });
+    if (cachedSections.length) {
+      let currentId = 'home';
+      const navThreshold = scrollY + 130;
+      const atmoThreshold = scrollY + cachedWinHeight * 0.45;
+      let atmoId = 'home';
+      for (let i = 0; i < cachedSections.length; i++) {
+        const s = cachedSections[i];
+        if (navThreshold >= s.top) currentId = s.id;
+        if (atmoThreshold >= s.top) atmoId = s.id;
+      }
+      if (sectionPalettes[atmoId]) targetRgb = sectionPalettes[atmoId];
+      for (let i = 0; i < navLinks.length; i++) {
+        navLinks[i].classList.toggle('active', navLinks[i].getAttribute('href') === `#${currentId}`);
+      }
     }
   }
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
+
+  function onScroll() {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(applyScrollVisuals);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    measureLayout();
+    onScroll();
+  }, { passive: true });
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(() => { measureLayout(); applyScrollVisuals(); }, { timeout: 400 });
+  } else {
+    setTimeout(() => { measureLayout(); applyScrollVisuals(); }, 100);
+  }
 
   /* ── 3. Consistent Staggered Scroll Reveals & Education Timeline ── */
   const revealEls = document.querySelectorAll('.reveal, .edu-timeline');
@@ -295,14 +325,29 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── 3b. Subtle 3D Tilt on Achievement Cards (Desktop Fine Pointer) ── */
   if (!prefersReducedMotion && isFinePointer) {
     document.querySelectorAll('.award-tilt').forEach(card => {
+      let rect = null;
+      let tiltRaf = 0;
+      let lastX = 0, lastY = 0;
+      card.addEventListener('pointerenter', () => {
+        rect = card.getBoundingClientRect();
+      }, { passive: true });
       card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        card.style.setProperty('--rx', `${((0.5 - py) * 5).toFixed(2)}deg`);
-        card.style.setProperty('--ry', `${((px - 0.5) * 6).toFixed(2)}deg`);
-      });
+        if (!rect) rect = card.getBoundingClientRect();
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (!tiltRaf) {
+          tiltRaf = requestAnimationFrame(() => {
+            tiltRaf = 0;
+            if (!rect) return;
+            const px = (lastX - rect.left) / rect.width;
+            const py = (lastY - rect.top) / rect.height;
+            card.style.setProperty('--rx', `${((0.5 - py) * 5).toFixed(2)}deg`);
+            card.style.setProperty('--ry', `${((px - 0.5) * 6).toFixed(2)}deg`);
+          });
+        }
+      }, { passive: true });
       card.addEventListener('pointerleave', () => {
+        rect = null;
         card.style.setProperty('--rx', '0deg');
         card.style.setProperty('--ry', '0deg');
       });

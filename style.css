@@ -116,22 +116,27 @@ code, pre { font-family: var(--font-mono); }
   top: 0;
   left: 0;
   height: 2px;
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
   background: linear-gradient(90deg, var(--accent), var(--emerald));
   z-index: 120;
-  transition: width 0.08s linear;
+  will-change: transform;
 }
 .cursor-glow {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 420px;
   height: 420px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(56, 189, 248, 0.02) 45%, transparent 70%);
   pointer-events: none;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-50%, -50%, 0);
   z-index: 1;
   opacity: 0;
   transition: opacity 0.35s ease;
+  will-change: transform, opacity;
 }
 @media (pointer: coarse) {
   .cursor-glow { display: none; }
@@ -480,15 +485,9 @@ main, .site-footer {
 }
 .hero-title-accent {
   background: linear-gradient(120deg, #f8fafc 20%, var(--accent) 65%, #7dd3fc 100%);
-  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: textShimmer 8s ease-in-out infinite alternate;
-}
-@keyframes textShimmer {
-  from { background-position: 0% center; }
-  to { background-position: 100% center; }
 }
 .dev-panel-wrap {
   position: relative;

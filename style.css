@@ -1394,7 +1394,6 @@ code, pre { font-family: var(--font-mono); }
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
-  margin-bottom: 24px;
 }
 .achievement-hero-card {
   position: relative;

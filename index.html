@@ -3,38 +3,44 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Somasri S — Full-Stack Developer & B.Tech IT student at Bannari Amman Institute of Technology. Building AI-powered applications and scalable software solutions." />
-  <meta name="keywords" content="Somasri S, Full-Stack Developer, React, Node.js, Python, AI, BIT, Bannari Amman" />
+  <meta name="description" content="Somasri S — Full-Stack Developer, AI Intern @ FlyRank AI, and B.Tech IT student at Bannari Amman Institute of Technology. Building intelligent and scalable web applications." />
+  <meta name="keywords" content="Somasri S, Full-Stack Developer, AI Intern, FlyRank AI, FoodFactoryERP, React, Next.js, Node.js, TypeScript, Python, PostgreSQL" />
   <meta name="author" content="Somasri S" />
-  <meta property="og:title" content="Somasri S — Full-Stack Developer" />
-  <meta property="og:description" content="B.Tech IT student building AI-powered applications and full-stack software solutions." />
+  <meta property="og:title" content="Somasri S — Full-Stack Developer &amp; AI Intern" />
+  <meta property="og:description" content="Building intelligent &amp; scalable web applications — featuring FoodFactoryERP, AI agents, and full-stack systems." />
   <meta property="og:type" content="website" />
   <title>Somasri S — Full-Stack Developer</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
   <!-- ═══ HEADER ═══ -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="Somasri S — Homepage">
-        <img src="mee.jpg" alt="Somasri S" class="avatar" width="40" height="40">
+      <a class="brand" href="#home" aria-label="Somasri S — Home">
+        <span class="brand-mark" aria-hidden="true">SS</span>
         <div class="brand-text">
-          <span class="name">Somasri S</span>
-          <span class="role">Full-Stack Developer</span>
+          <span class="brand-name">Somasri S</span>
+          <span class="brand-role">Full-Stack · AI Intern</span>
         </div>
       </a>
 
-      <button id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation" class="nav-toggle">
+      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
         <span class="hamburger"></span>
       </button>
 
       <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
         <ul>
           <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
@@ -42,384 +48,562 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+
+      <a class="header-cta" href="resume.pdf" target="_blank" rel="noopener" download>
+        <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Resume
+      </a>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
 
-    <!-- ═══ HERO ═══ -->
-    <section id="home" class="hero" aria-labelledby="home-heading">
-      <div class="container hero-inner">
+    <!-- ═══ 1. HERO (DARK TECH) ═══ -->
+    <section id="home" class="hero bg-grid-dark" aria-labelledby="home-heading">
+      <div class="hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-eyebrow"><span class="badge">Available for Internships</span></p>
-          <h1 id="home-heading" class="hero-title">Hi, I'm <span class="accent-text">Somasri S</span></h1>
-          <p class="hero-role">Full-Stack Developer · AI-Powered Applications</p>
-          <p class="hero-sub">
-            B.Tech Information Technology student at Bannari Amman Institute of Technology.
-            I build full-stack web applications, mobile apps, and AI-integrated solutions —
-            with a focus on clean architecture, real-world impact, and scalable engineering.
+          <div class="hero-status-row">
+            <span class="status-pill-live">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              AI Intern @ FlyRank AI
+            </span>
+            <span class="status-pill-edu">
+              <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+              IT Student @ Bannari Amman Institute of Technology
+            </span>
+          </div>
+
+          <h1 id="home-heading" class="hero-title">
+            <span class="text-gradient">Somasri S.</span>
+          </h1>
+
+          <p class="hero-headline-sub">
+            Full-Stack Developer<span class="sep" aria-hidden="true">/</span>Building Intelligent &amp; Scalable Web Applications
           </p>
-          <div class="hero-ctas">
-            <a class="btn primary" href="#projects"><i class="fas fa-code-branch"></i> View Projects</a>
-            <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener" download><i class="fas fa-download"></i> Download Resume</a>
-            <a class="btn outline" href="mailto:somasri7300@gmail.com"><i class="fas fa-envelope"></i> Email Me</a>
+
+          <p class="hero-desc">
+            I engineer production-oriented software systems — from offline-first enterprise ERPs and transactional PostgreSQL backends to AI-driven agents and cross-platform mobile applications.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <i class="fas fa-layer-group" aria-hidden="true"></i> View Projects
+            </a>
+            <a class="btn btn-secondary" href="resume.pdf" target="_blank" rel="noopener" download>
+              <i class="fas fa-download" aria-hidden="true"></i> Download Resume
+            </a>
           </div>
-          <div class="socials" role="list" aria-label="Social links">
-            <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" aria-label="GitHub" role="listitem" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener" aria-label="LinkedIn" role="listitem" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="mailto:somasri7300@gmail.com" aria-label="Email" role="listitem" title="Email"><i class="fas fa-envelope"></i></a>
+
+          <div class="hero-social-bar">
+            <span class="hero-social-label">Connect</span>
+            <div class="hero-social-links" role="list" aria-label="Social links">
+              <a class="social-icon-btn" href="https://github.com/somasris" target="_blank" rel="noopener" role="listitem" aria-label="GitHub">
+                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+              </a>
+              <a class="social-icon-btn" href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener" role="listitem" aria-label="LinkedIn">
+                <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+              </a>
+              <a class="social-icon-btn" href="mailto:somasri7300@gmail.com" role="listitem" aria-label="Email">
+                <i class="fas fa-envelope" aria-hidden="true"></i> Email
+              </a>
+            </div>
           </div>
         </div>
 
-        <aside class="hero-aside" aria-label="Quick profile stats">
-          <img src="mee.jpg" alt="Portrait of Somasri S" class="hero-avatar" width="220" height="220">
-          <div class="quick-stats">
-            <div>
-              <strong><i class="fas fa-graduation-cap"></i> Education</strong>
-              <span>B.Tech Information Technology</span>
+        <!-- Asymmetric Right Visual: Interactive Code & Architecture Workbench -->
+        <div class="hero-visual" aria-label="Developer engineering profile workbench">
+          <div class="floating-chip floating-chip--top" aria-hidden="true">
+            <i class="fas fa-microchip"></i> TypeScript · Node.js · AI
+          </div>
+
+          <div class="workbench-card">
+            <div class="workbench-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="workbench-file">engineer.config.ts</span>
+              <span class="workbench-badge">ACTIVE</span>
             </div>
-            <div>
-              <strong><i class="fas fa-star"></i> CGPA</strong>
-              <span>8.73</span>
+
+            <div class="workbench-code" role="region" aria-label="Developer profile specification">
+<span class="code-line"><span class="c-kw">export const</span> <span class="c-fn">engineer</span> = {</span>
+<span class="code-line">  <span class="c-prop">name</span>: <span class="c-str">"Somasri S"</span>,</span>
+<span class="code-line">  <span class="c-prop">currentRole</span>: <span class="c-str">"AI Intern @ FlyRank AI"</span>,</span>
+<span class="code-line">  <span class="c-prop">discipline</span>: <span class="c-str">"Full-Stack Software Engineering"</span>,</span>
+<span class="code-line">  <span class="c-prop">institution</span>: <span class="c-str">"Bannari Amman Institute of Technology"</span>,</span>
+<span class="code-line">  <span class="c-prop">focus</span>: [</span>
+<span class="code-line">    <span class="c-str">"Scalable Web Architecture"</span>,</span>
+<span class="code-line">    <span class="c-str">"Transactional Databases &amp; APIs"</span>,</span>
+<span class="code-line">    <span class="c-str">"Applied AI &amp; Offline-First Systems"</span></span>
+<span class="code-line">  ],</span>
+<span class="code-line">  <span class="c-prop">flagshipSystem</span>: <span class="c-str">"FoodFactoryERP (109 Models)"</span></span>
+<span class="code-line">};</span>
             </div>
-            <div>
-              <strong><i class="fas fa-map-marker-alt"></i> Location</strong>
-              <span>Tamil Nadu, India</span>
+
+            <div class="workbench-footer">
+              <div class="wb-stat">
+                <span class="wb-stat-label">Systems Built</span>
+                <span class="wb-stat-val">7 Major Products</span>
+              </div>
+              <div class="wb-stat">
+                <span class="wb-stat-label">Core Stack</span>
+                <span class="wb-stat-val">TS · React · Node</span>
+              </div>
+              <div class="wb-stat">
+                <span class="wb-stat-label">Academic CGPA</span>
+                <span class="wb-stat-val">8.73 / 10</span>
+              </div>
             </div>
-            <div>
-              <strong><i class="fas fa-briefcase"></i> Status</strong>
-              <span>Open to internships &amp; projects</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ═══ SKILLS ═══ -->
-    <section id="skills" class="section" aria-labelledby="skills-heading">
-      <div class="container">
-        <h2 id="skills-heading" class="section-title">Skills &amp; Technologies</h2>
-        <p class="section-sub">Technologies I work with across the full stack.</p>
-
-        <div class="skills-categories">
-
-          <div class="skill-category">
-            <h3 class="skill-cat-title"><i class="fas fa-terminal"></i> Programming</h3>
-            <ul class="skill-tags" aria-label="Programming languages">
-              <li>C</li>
-              <li>C++</li>
-              <li>Python</li>
-              <li>JavaScript</li>
-              <li>TypeScript</li>
-            </ul>
           </div>
 
-          <div class="skill-category">
-            <h3 class="skill-cat-title"><i class="fas fa-layer-group"></i> Frontend</h3>
-            <ul class="skill-tags" aria-label="Frontend technologies">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>React.js</li>
-              <li>Next.js</li>
-              <li>React Native</li>
-              <li>Tailwind CSS</li>
-            </ul>
+          <div class="floating-chip floating-chip--bottom" aria-hidden="true">
+            <i class="fas fa-database"></i> PostgreSQL · Prisma · React
           </div>
-
-          <div class="skill-category">
-            <h3 class="skill-cat-title"><i class="fas fa-server"></i> Backend</h3>
-            <ul class="skill-tags" aria-label="Backend technologies">
-              <li>Node.js</li>
-              <li>Express.js</li>
-            </ul>
-          </div>
-
-          <div class="skill-category">
-            <h3 class="skill-cat-title"><i class="fas fa-database"></i> Databases</h3>
-            <ul class="skill-tags" aria-label="Database technologies">
-              <li>MySQL</li>
-              <li>PostgreSQL</li>
-              <li>SQL</li>
-            </ul>
-          </div>
-
-          <div class="skill-category">
-            <h3 class="skill-cat-title"><i class="fas fa-tools"></i> Tools</h3>
-            <ul class="skill-tags" aria-label="Developer tools">
-              <li>Git</li>
-              <li>GitHub</li>
-              <li>Postman</li>
-              <li>Expo</li>
-            </ul>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ═══ PROJECTS ═══ -->
-    <section id="projects" class="section" aria-labelledby="projects-heading">
+    <!-- ═══ 2. ABOUT (LIGHT EDITORIAL) ═══ -->
+    <section id="about" class="section section--light bg-grid-light" aria-labelledby="about-heading">
       <div class="container">
-        <h2 id="projects-heading" class="section-title">Featured Projects</h2>
-        <p class="section-sub">A selection of projects spanning full-stack web, mobile, AI integration, and systems engineering.</p>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 // About Me</span>
+          <h2 id="about-heading" class="section-title">Engineering software with architectural clarity and real-world purpose.</h2>
+        </div>
 
-        <div class="projects-grid">
+        <div class="about-grid">
+          <aside class="about-profile-card reveal">
+            <div class="about-photo-wrap">
+              <img src="mee.jpg" alt="Portrait of Somasri S" width="420" height="440" loading="lazy" />
+              <div class="about-photo-tag">
+                <strong>Somasri S</strong>
+                <span>Full-Stack · AI Intern</span>
+              </div>
+            </div>
+            <div class="about-meta-list">
+              <div class="about-meta-item">
+                <span>Current Role</span>
+                <strong>AI Intern @ FlyRank AI</strong>
+              </div>
+              <div class="about-meta-item">
+                <span>Degree</span>
+                <strong>B.Tech IT (2025–2029)</strong>
+              </div>
+              <div class="about-meta-item">
+                <span>Location</span>
+                <strong>Tamil Nadu, India</strong>
+              </div>
+              <div class="about-meta-item">
+                <span>CGPA</span>
+                <strong>8.73 (Verified)</strong>
+              </div>
+            </div>
+          </aside>
 
-          <!-- Featured ERP Project — FoodFactoryERP -->
-          <article class="project-card project-card--flagship" id="proj-foodfactory">
-            <div class="flagship-top">
-              <div class="flagship-brand">
-                <img src="assets/foodfactory-symbol.svg" alt="FoodFactoryERP brand symbol" class="flagship-logo" width="44" height="44">
-                <div>
-                  <div class="flagship-badges">
-                    <span class="flagship-badge"><i class="fas fa-industry"></i> Enterprise ERP</span>
-                    <span class="flagship-context">NIT Tiruchirappalli Internship</span>
-                  </div>
-                  <h3 class="project-title flagship-title">FoodFactoryERP — Enterprise Food Manufacturing ERP</h3>
+          <div class="about-copy reveal">
+            <p class="about-lead">
+              I'm a <span class="highlight">Full-Stack Developer</span> and B.Tech Information Technology student focused on bridging clean backend architecture, intuitive user interfaces, and applied AI.
+            </p>
+            <p class="about-body">
+              Rather than building isolated demos, I enjoy designing complete systems that solve operational problems — whether that means architecting an offline-capable manufacturing ERP with 109 database models for NIT Tiruchirappalli, building AI agents for FinTech revenue recovery, or translating legacy data workflows with AST-based compilers.
+            </p>
+            <p class="about-body">
+              Currently working as an <strong>AI Intern at FlyRank AI</strong>, I bring strong fundamentals in TypeScript, React, Node.js, Python, and relational databases to every product I ship.
+            </p>
+
+            <div class="about-pillars">
+              <article class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-sitemap" aria-hidden="true"></i></div>
+                <h3>Full-Stack Systems</h3>
+                <p>End-to-end TypeScript applications with clean REST APIs, relational schemas, and role-based governance.</p>
+              </article>
+              <article class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+                <h3>Applied AI &amp; ML</h3>
+                <p>Practical AI workflows, churn prediction pipelines, and privacy-preserving machine learning systems.</p>
+              </article>
+              <article class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+                <h3>Resilient Architecture</h3>
+                <p>Transactional integrity, offline-first PWA sync, and automated test suites built for reliability.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 3. TECHNICAL SKILLS ECOSYSTEM (DARK TECH) ═══ -->
+    <section id="skills" class="section section--dark bg-grid-dark" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 // Technology Ecosystem</span>
+          <h2 id="skills-heading" class="section-title">Languages, Frameworks &amp; Infrastructure</h2>
+          <p class="section-sub">A cohesive stack across systems programming, modern web and mobile interfaces, backend services, and relational data stores.</p>
+        </div>
+
+        <div class="skills-filter-bar reveal" role="tablist" aria-label="Filter skills by layer">
+          <button class="skill-filter-btn active" data-filter="all" type="button">All Layers</button>
+          <button class="skill-filter-btn" data-filter="programming" type="button">Programming</button>
+          <button class="skill-filter-btn" data-filter="frontend" type="button">Frontend</button>
+          <button class="skill-filter-btn" data-filter="backend" type="button">Backend</button>
+          <button class="skill-filter-btn" data-filter="databases" type="button">Databases</button>
+          <button class="skill-filter-btn" data-filter="tools" type="button">Tools</button>
+        </div>
+
+        <div class="skills-ecosystem-grid">
+          <article class="skill-cluster skill-cluster--wide reveal" data-category="programming">
+            <div class="skill-cluster-head">
+              <h3 class="skill-cluster-title"><i class="fas fa-terminal" aria-hidden="true"></i> Programming</h3>
+              <span class="skill-cluster-count">05 Languages</span>
+            </div>
+            <div class="skill-badge-grid">
+              <span class="tech-pill"><i class="fas fa-code" aria-hidden="true"></i> C</span>
+              <span class="tech-pill"><i class="fas fa-cubes" aria-hidden="true"></i> C++</span>
+              <span class="tech-pill"><i class="fab fa-python" aria-hidden="true"></i> Python</span>
+              <span class="tech-pill"><i class="fab fa-js" aria-hidden="true"></i> JavaScript</span>
+              <span class="tech-pill"><i class="fas fa-brackets-curly" aria-hidden="true"></i> TypeScript</span>
+            </div>
+          </article>
+
+          <article class="skill-cluster skill-cluster--wide reveal" data-category="frontend">
+            <div class="skill-cluster-head">
+              <h3 class="skill-cluster-title"><i class="fas fa-layer-group" aria-hidden="true"></i> Frontend</h3>
+              <span class="skill-cluster-count">06 Technologies</span>
+            </div>
+            <div class="skill-badge-grid">
+              <span class="tech-pill"><i class="fab fa-html5" aria-hidden="true"></i> HTML</span>
+              <span class="tech-pill"><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS</span>
+              <span class="tech-pill"><i class="fab fa-react" aria-hidden="true"></i> React.js</span>
+              <span class="tech-pill"><i class="fas fa-bolt" aria-hidden="true"></i> Next.js</span>
+              <span class="tech-pill"><i class="fas fa-mobile-screen" aria-hidden="true"></i> React Native</span>
+              <span class="tech-pill"><i class="fas fa-wind" aria-hidden="true"></i> Tailwind CSS</span>
+            </div>
+          </article>
+
+          <article class="skill-cluster reveal" data-category="backend">
+            <div class="skill-cluster-head">
+              <h3 class="skill-cluster-title"><i class="fas fa-server" aria-hidden="true"></i> Backend</h3>
+              <span class="skill-cluster-count">02 Runtimes</span>
+            </div>
+            <div class="skill-badge-grid">
+              <span class="tech-pill"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js</span>
+              <span class="tech-pill"><i class="fas fa-route" aria-hidden="true"></i> Express.js</span>
+            </div>
+          </article>
+
+          <article class="skill-cluster reveal" data-category="databases">
+            <div class="skill-cluster-head">
+              <h3 class="skill-cluster-title"><i class="fas fa-database" aria-hidden="true"></i> Databases</h3>
+              <span class="skill-cluster-count">03 Engines</span>
+            </div>
+            <div class="skill-badge-grid">
+              <span class="tech-pill"><i class="fas fa-table" aria-hidden="true"></i> MySQL</span>
+              <span class="tech-pill"><i class="fas fa-elephant" aria-hidden="true"></i> PostgreSQL</span>
+              <span class="tech-pill"><i class="fas fa-terminal" aria-hidden="true"></i> SQL</span>
+            </div>
+          </article>
+
+          <article class="skill-cluster reveal" data-category="tools">
+            <div class="skill-cluster-head">
+              <h3 class="skill-cluster-title"><i class="fas fa-wrench" aria-hidden="true"></i> Tools</h3>
+              <span class="skill-cluster-count">04 Tools</span>
+            </div>
+            <div class="skill-badge-grid">
+              <span class="tech-pill"><i class="fab fa-git-alt" aria-hidden="true"></i> Git</span>
+              <span class="tech-pill"><i class="fab fa-github" aria-hidden="true"></i> GitHub</span>
+              <span class="tech-pill"><i class="fas fa-paper-plane" aria-hidden="true"></i> Postman</span>
+              <span class="tech-pill"><i class="fas fa-mobile" aria-hidden="true"></i> Expo</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 4. FEATURED PROJECTS (LIGHT EDITORIAL + FLAGSHIP DARK SHOWCASE) ═══ -->
+    <section id="projects" class="section section--light bg-grid-light" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 // Selected Engineering Work</span>
+          <h2 id="projects-heading" class="section-title">Featured Software Products</h2>
+          <p class="section-sub">Seven engineered systems spanning enterprise ERP, mobile hospitality, FinTech AI, privacy-preserving healthcare ML, compiler tooling, and campus infrastructure.</p>
+        </div>
+
+        <!-- 01. FLAGSHIP: FoodFactoryERP -->
+        <article class="flagship-showcase reveal" id="proj-foodfactory" aria-labelledby="foodfactory-title">
+          <div class="flagship-grid">
+            <div>
+              <div class="flagship-top-meta">
+                <span class="flagship-index">01 // FLAGSHIP PRODUCT</span>
+                <span class="flagship-pill"><i class="fas fa-industry" aria-hidden="true"></i> Enterprise ERP</span>
+                <span class="flagship-context-pill">NIT Tiruchirappalli Internship · 214 Commits</span>
+              </div>
+
+              <div class="flagship-title-row">
+                <img src="assets/foodfactory-symbol.svg" alt="FoodFactoryERP brand symbol" class="flagship-logo" width="48" height="48" />
+                <h3 id="foodfactory-title" class="flagship-title">FoodFactoryERP</h3>
+              </div>
+
+              <p class="flagship-desc">
+                An offline-capable Enterprise Resource Planning (ERP) platform engineered for small-to-medium packaged food manufacturers in South India. Replaces fragmented spreadsheets with a transactional digital spine spanning Sales-to-Cash, GST invoicing, FEFO batch inventory, recipe-based BOM production, quality isolation, and 5-role governance.
+              </p>
+
+              <div class="flagship-metrics" aria-label="Verified repository metrics">
+                <div class="metric-box"><strong>109</strong><span>Prisma Models</span></div>
+                <div class="metric-box"><strong>20</strong><span>API Modules</span></div>
+                <div class="metric-box"><strong>27</strong><span>DB Migrations</span></div>
+                <div class="metric-box"><strong>157/157</strong><span>Web Tests Passing</span></div>
+              </div>
+
+              <ul class="flagship-highlights">
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Sales-to-Cash pipeline with FEFO stock reservation, GST invoicing, and Decimal payment allocation</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Quality status isolation blocking PENDING_INSPECTION, QUARANTINE, and REJECTED batches</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Recipe BOM production planning, batch execution, variance reconciliation, and unit costing</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Level-3 offline-first PWA using Dexie/IndexedDB, idempotency keys, and conflict resolution</span></li>
+              </ul>
+
+              <div class="flagship-stack">
+                <span class="stack-tag-dark">React 18</span>
+                <span class="stack-tag-dark">TypeScript</span>
+                <span class="stack-tag-dark">Vite PWA</span>
+                <span class="stack-tag-dark">Node.js</span>
+                <span class="stack-tag-dark">Express.js</span>
+                <span class="stack-tag-dark">Prisma ORM</span>
+                <span class="stack-tag-dark">PostgreSQL</span>
+                <span class="stack-tag-dark">Dexie / IndexedDB</span>
+              </div>
+
+              <div class="flagship-actions">
+                <a href="foodfactory-erp.html" class="btn btn-primary">
+                  <i class="fas fa-book-open" aria-hidden="true"></i> Explore Case Study
+                </a>
+                <a href="https://github.com/somasris/FoodFactoryERP" target="_blank" rel="noopener" class="btn btn-secondary">
+                  <i class="fab fa-github" aria-hidden="true"></i> GitHub Repository
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Architecture & Workflow Preview -->
+            <div class="erp-preview-shell" aria-label="Interactive FoodFactoryERP module preview">
+              <div class="erp-preview-bar">
+                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="erp-preview-tabs" role="tablist" aria-label="ERP Workflow Tabs">
+                  <button class="erp-tab-btn active" data-erp-tab="sales" type="button">Sales-to-Cash</button>
+                  <button class="erp-tab-btn" data-erp-tab="fefo" type="button">FEFO &amp; QC</button>
+                  <button class="erp-tab-btn" data-erp-tab="offline" type="button">Offline Sync</button>
                 </div>
               </div>
-              <div class="project-stack-mini">
-                <span>React 18</span><span>TypeScript</span><span>Vite PWA</span><span>Node.js</span><span>Express.js</span><span>Prisma ORM</span><span>PostgreSQL</span><span>Dexie / IndexedDB</span>
+
+              <div class="erp-preview-body">
+                <div class="erp-panel active" id="erp-panel-sales">
+                  <div class="erp-kpi-row">
+                    <div class="erp-kpi"><small>Active Roles</small><strong>5 RBAC</strong></div>
+                    <div class="erp-kpi"><small>GST Engine</small><strong>5 / 12 / 18%</strong></div>
+                    <div class="erp-kpi"><small>Audit Trail</small><strong>Immutable</strong></div>
+                  </div>
+                  <div class="erp-flow-list">
+                    <div class="erp-flow-item"><span>1. Sales Order &amp; FEFO Reservation</span><span class="erp-badge erp-badge--ok">TXN SAFE</span></div>
+                    <div class="erp-flow-item"><span>2. Dispatch &amp; GST Invoice Generation</span><span class="erp-badge erp-badge--ok">DECIMAL</span></div>
+                    <div class="erp-flow-item"><span>3. Payment Allocation &amp; Ledger Entry</span><span class="erp-badge erp-badge--ok">AUDITED</span></div>
+                  </div>
+                </div>
+
+                <div class="erp-panel" id="erp-panel-fefo">
+                  <div class="erp-kpi-row">
+                    <div class="erp-kpi"><small>Traceability</small><strong>QR Batch</strong></div>
+                    <div class="erp-kpi"><small>Allocation</small><strong>FEFO Order</strong></div>
+                    <div class="erp-kpi"><small>Production</small><strong>BOM Yield</strong></div>
+                  </div>
+                  <div class="erp-flow-list">
+                    <div class="erp-flow-item"><span>RELEASED Batch Lot</span><span class="erp-badge erp-badge--ok">ELIGIBLE</span></div>
+                    <div class="erp-flow-item"><span>PENDING_INSPECTION</span><span class="erp-badge erp-badge--warn">HELD</span></div>
+                    <div class="erp-flow-item"><span>QUARANTINE / REJECTED</span><span class="erp-badge erp-badge--block">BLOCKED</span></div>
+                  </div>
+                </div>
+
+                <div class="erp-panel" id="erp-panel-offline">
+                  <div class="erp-kpi-row">
+                    <div class="erp-kpi"><small>Client DB</small><strong>Dexie / IDB</strong></div>
+                    <div class="erp-kpi"><small>Partitioning</small><strong>Per User</strong></div>
+                    <div class="erp-kpi"><small>Replay</small><strong>Idempotent</strong></div>
+                  </div>
+                  <div class="erp-flow-list">
+                    <div class="erp-flow-item"><span>Local Draft Queue (Factory Floor)</span><span class="erp-badge erp-badge--ok">PERSISTED</span></div>
+                    <div class="erp-flow-item"><span>Idempotency-Key Sync Replay</span><span class="erp-badge erp-badge--ok">CONFLICT-SAFE</span></div>
+                    <div class="erp-flow-item"><span>Service Worker Asset Precache</span><span class="erp-badge erp-badge--ok">25 ENTRIES</span></div>
+                  </div>
+                </div>
+
+                <p class="erp-arch-caption">Interactive system architecture preview · Verified against FoodFactoryERP codebase</p>
               </div>
             </div>
+          </div>
+        </article>
 
-            <p class="project-desc">
-              A full-stack, offline-capable Enterprise Resource Planning (ERP) platform engineered for small-to-medium packaged food manufacturers in South India. Replaces fragmented paper and spreadsheet workflows with an interconnected digital spine spanning Sales-to-Cash, GST invoicing, FEFO batch inventory, recipe-based BOM production, quality status isolation, and multi-role governance across 5 business roles.
-            </p>
+        <!-- 02 - 07 ASYMMETRIC BENTO GRID -->
+        <div class="projects-bento">
 
-            <div class="flagship-metrics" aria-label="Verified codebase metrics">
-              <div class="flagship-metric"><strong>109</strong><span>Prisma Models</span></div>
-              <div class="flagship-metric"><strong>20</strong><span>API Modules</span></div>
-              <div class="flagship-metric"><strong>27</strong><span>DB Migrations</span></div>
-              <div class="flagship-metric"><strong>157/157</strong><span>Web Tests Passing</span></div>
+          <!-- 02. Business Hotel OS -->
+          <article class="proj-card proj-card--span-7 reveal" id="proj-hotel">
+            <div>
+              <div class="proj-top">
+                <span class="proj-num">02 // HOSPITALITY PLATFORM</span>
+                <span class="proj-domain-tag">Mobile + Staff OS</span>
+              </div>
+              <div class="proj-card-split">
+                <div>
+                  <h3 class="proj-title">Business Hotel Companion / Business Hotel OS</h3>
+                  <p class="proj-desc">
+                    A cross-platform hotel management platform uniting a guest-facing mobile companion app and a staff-side operating system for real-time room management, service requests, and operations.
+                  </p>
+                </div>
+                <div class="proj-visual-box" aria-hidden="true">
+                  <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--cyan);margin-bottom:8px;">GUEST APP ↔ STAFF OS</div>
+                  <div class="erp-flow-list">
+                    <div class="erp-flow-item"><span>Room Status Sync</span><span class="erp-badge erp-badge--ok">LIVE</span></div>
+                    <div class="erp-flow-item"><span>Service Request Queue</span><span class="erp-badge erp-badge--warn">ROUTED</span></div>
+                  </div>
+                </div>
+              </div>
             </div>
-
-            <div class="project-contribution">
-              <strong><i class="fas fa-user-cog"></i> Individual Internship Project (214 Commits):</strong>
-              <span>Architected and built end-to-end for the Centre for Digital Infrastructure, NIT Tiruchirappalli — including the PostgreSQL/Prisma schema, transactional Express REST APIs, RBAC &amp; warehouse-scoped authorization, React + Vite PWA frontend, and Level-3 Dexie/IndexedDB offline sync engine.</span>
+            <div class="proj-stack-light">
+              <span>React Native</span><span>Expo</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span>
             </div>
-
-            <ul class="project-features flagship-features">
-              <li>End-to-end Sales-to-Cash workflow with FEFO stock reservation, GST invoicing, and Decimal payment allocation</li>
-              <li>Quality status isolation blocking PENDING_INSPECTION, QUARANTINE, and REJECTED batches from consumption or transfer</li>
-              <li>Recipe BOM production planning, work orders, batch execution, variance reconciliation, and unit costing</li>
-              <li>Level-3 offline-first PWA architecture with user-partitioned IndexedDB, idempotency keys, and conflict resolution</li>
-            </ul>
-
-            <div class="project-links">
-              <a href="foodfactory-erp.html" class="project-link case-study-btn">
-                <i class="fas fa-book-open"></i> Explore Case Study
-              </a>
-              <a href="https://github.com/somasris/FoodFactoryERP" target="_blank" rel="noopener" class="project-link github-link" aria-label="View FoodFactoryERP on GitHub">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-              <span class="project-link-unavailable" title="No public live deployment URL">
-                <i class="fas fa-external-link-alt"></i> Demo N/A
-              </span>
+            <div class="proj-footer">
+              <div class="proj-links">
+                <a href="https://github.com/somasris" target="_blank" rel="noopener" class="proj-link-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+              </div>
+              <button class="proj-detail-trigger" data-project-modal="hotel" type="button">Case Details <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
           </article>
 
-          <!-- Project 1 — Business Hotel OS -->
-          <article class="project-card" id="proj-hotel">
-            <div class="project-header">
-              <div class="project-icon"><i class="fas fa-hotel"></i></div>
-              <div class="project-stack-mini">
-                <span>React Native</span><span>Expo</span><span>Node.js</span><span>PostgreSQL</span>
+          <!-- 03. REVIVE AI -->
+          <article class="proj-card proj-card--span-5 reveal" id="proj-revive">
+            <div>
+              <div class="proj-top">
+                <span class="proj-num">03 // FINTECH AI</span>
+                <span class="proj-domain-tag">Hackathon Finalist</span>
               </div>
+              <h3 class="proj-title">REVIVE AI — Revenue Recovery Agent</h3>
+              <p class="proj-desc">
+                An AI-powered FinTech agent that identifies at-risk revenue streams, predicts churn patterns, and surfaces actionable recovery recommendations via financial data pipelines.
+              </p>
             </div>
-            <h3 class="project-title">Business Hotel Companion / Hotel OS</h3>
-            <p class="project-desc">
-              A cross-platform hotel management platform combining a guest-facing mobile companion app and
-              a staff-side operating system. Enables real-time room management, service requests, and guest
-              communication within a single integrated ecosystem.
-            </p>
-            <div class="project-contribution">
-              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
-              <span>Designed and built the mobile UI with React Native &amp; Expo, integrated the backend REST API with Express.js, and set up the PostgreSQL schema for room and reservation management.</span>
+            <div class="proj-visual-box" aria-hidden="true">
+              <div style="font-family:var(--font-mono);font-size:0.7rem;color:#34d399;margin-bottom:6px;">PIPELINE: INGEST → ML RISK → RECOVERY</div>
+              <div style="font-size:0.78rem;color:#94a3b8;">Churn Prediction · Automated Action Playbooks</div>
             </div>
-            <ul class="project-features">
-              <li>Real-time room availability and booking management</li>
-              <li>Guest mobile companion with service request workflows</li>
-              <li>Staff dashboard for operations and notifications</li>
-              <li>Secure authentication and role-based access</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View Business Hotel OS on GitHub">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-              <span class="project-link-unavailable" title="Live deployment not available">
-                <i class="fas fa-external-link-alt"></i> Demo N/A
-              </span>
+            <div class="proj-stack-light">
+              <span>Python</span><span>AI / ML</span><span>React</span><span>Node.js</span>
+            </div>
+            <div class="proj-footer">
+              <div class="proj-links">
+                <a href="https://github.com/somasris" target="_blank" rel="noopener" class="proj-link-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+              </div>
+              <button class="proj-detail-trigger" data-project-modal="revive" type="button">Case Details <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
           </article>
 
-          <!-- Project 2 — REVIVE AI -->
-          <article class="project-card" id="proj-revive">
-            <div class="project-header">
-              <div class="project-icon"><i class="fas fa-robot"></i></div>
-              <div class="project-stack-mini">
-                <span>Python</span><span>AI/ML</span><span>React</span><span>Node.js</span>
+          <!-- 04. PrivaSight -->
+          <article class="proj-card proj-card--span-6 reveal" id="proj-privasight">
+            <div>
+              <div class="proj-top">
+                <span class="proj-num">04 // HEALTHCARE ML</span>
+                <span class="proj-domain-tag">Hackathon Finalist</span>
               </div>
+              <h3 class="proj-title">PrivaSight — Privacy-Preserving Healthcare ML</h3>
+              <p class="proj-desc">
+                A privacy-first machine learning framework applying differential privacy and federated learning so models train on sensitive healthcare data without centralizing patient records.
+              </p>
             </div>
-            <h3 class="project-title">REVIVE AI — FinTech Revenue Recovery Agent</h3>
-            <p class="project-desc">
-              An AI-powered FinTech agent that identifies at-risk revenue streams, predicts churn patterns,
-              and surfaces actionable recovery recommendations. Integrates financial data pipelines with
-              machine learning to automate revenue protection workflows.
-            </p>
-            <div class="project-contribution">
-              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
-              <span>Built the ML prediction pipeline in Python, designed the React dashboard for revenue insights, and connected backend data ingestion with Express.js APIs.</span>
+            <div class="proj-visual-box" aria-hidden="true">
+              <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--cyan);margin-bottom:6px;">FEDERATED NODES + DIFFERENTIAL PRIVACY</div>
+              <div style="font-size:0.78rem;color:#94a3b8;">Local Training → Encrypted Gradients → Global Model</div>
             </div>
-            <ul class="project-features">
-              <li>AI-driven churn and revenue risk prediction</li>
-              <li>Automated recovery workflow recommendations</li>
-              <li>Financial data pipeline integration</li>
-              <li>Interactive analytics dashboard</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View REVIVE AI on GitHub">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-              <span class="project-link-unavailable" title="Live deployment not available">
-                <i class="fas fa-external-link-alt"></i> Demo N/A
-              </span>
+            <div class="proj-stack-light">
+              <span>Python</span><span>Differential Privacy</span><span>Federated Learning</span><span>Healthcare</span>
+            </div>
+            <div class="proj-footer">
+              <div class="proj-links">
+                <a href="https://github.com/somasris" target="_blank" rel="noopener" class="proj-link-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+              </div>
+              <button class="proj-detail-trigger" data-project-modal="privasight" type="button">Case Details <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
           </article>
 
-          <!-- Project 3 — PrivaSight -->
-          <article class="project-card" id="proj-privasight">
-            <div class="project-header">
-              <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
-              <div class="project-stack-mini">
-                <span>Python</span><span>ML</span><span>Privacy</span><span>Healthcare</span>
+          <!-- 05. QiBR QGate -->
+          <article class="proj-card proj-card--span-6 reveal" id="proj-qibr">
+            <div>
+              <div class="proj-top">
+                <span class="proj-num">05 // CODE TRANSLATION</span>
+                <span class="proj-domain-tag">AST Compiler</span>
+              </div>
+              <h3 class="proj-title">QiBR QGate — Alteryx-to-Python Converter</h3>
+              <p class="proj-desc">
+                An automated code translation engine converting Alteryx workflow XML definitions into executable Python scripts (pandas &amp; numpy) using Abstract Syntax Tree (AST) transformations.
+              </p>
+            </div>
+            <div class="proj-visual-box" aria-hidden="true">
+              <div style="font-family:var(--font-mono);font-size:0.72rem;color:#cbd5e1;">
+                <span style="color:#fbbf24;">Alteryx .yxmd</span> &nbsp;→&nbsp; <span style="color:var(--cyan);">AST Graph</span> &nbsp;→&nbsp; <span style="color:#34d399;">script.py</span>
               </div>
             </div>
-            <h3 class="project-title">PrivaSight — Privacy-Preserving Healthcare ML</h3>
-            <p class="project-desc">
-              A privacy-first machine learning framework for healthcare data analysis. Applies
-              differential privacy and federated learning techniques to train models on sensitive
-              patient data without compromising individual privacy.
-            </p>
-            <div class="project-contribution">
-              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
-              <span>Implemented the differential privacy mechanisms in Python, designed the data anonymisation pipeline, and built the model evaluation framework for healthcare datasets.</span>
+            <div class="proj-stack-light">
+              <span>Python</span><span>TypeScript</span><span>AST Parsing</span><span>Alteryx XML</span>
             </div>
-            <ul class="project-features">
-              <li>Differential privacy applied to ML training pipelines</li>
-              <li>Federated learning without centralising patient data</li>
-              <li>Healthcare dataset anonymisation and preprocessing</li>
-              <li>Model performance benchmarking with privacy guarantees</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View PrivaSight on GitHub">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-              <span class="project-link-unavailable" title="Live deployment not available">
-                <i class="fas fa-external-link-alt"></i> Demo N/A
-              </span>
+            <div class="proj-footer">
+              <div class="proj-links">
+                <a href="https://github.com/somasris" target="_blank" rel="noopener" class="proj-link-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+              </div>
+              <button class="proj-detail-trigger" data-project-modal="qibr" type="button">Case Details <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
           </article>
 
-          <!-- Project 4 — QiBR QGate -->
-          <article class="project-card" id="proj-qibr">
-            <div class="project-header">
-              <div class="project-icon"><i class="fas fa-exchange-alt"></i></div>
-              <div class="project-stack-mini">
-                <span>Python</span><span>TypeScript</span><span>AST Parsing</span><span>Alteryx</span>
+          <!-- 06. AIRE -->
+          <article class="proj-card proj-card--span-5 reveal" id="proj-aire">
+            <div>
+              <div class="proj-top">
+                <span class="proj-num">06 // EDTECH PLATFORM</span>
+                <span class="proj-domain-tag">APAAR ID</span>
               </div>
+              <h3 class="proj-title">AIRE — APAAR ID-Based Student Data Platform</h3>
+              <p class="proj-desc">
+                A centralized academic data management platform leveraging APAAR (Academic Bank of Credits) IDs for unified student identity, credit tracking, and institutional record sharing.
+              </p>
             </div>
-            <h3 class="project-title">QiBR QGate — Alteryx-to-Python Converter</h3>
-            <p class="project-desc">
-              A code translation tool that converts Alteryx workflow definitions into executable Python
-              scripts using abstract syntax tree (AST) analysis. Reduces manual migration effort for
-              data engineering teams transitioning away from Alteryx.
-            </p>
-            <div class="project-contribution">
-              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
-              <span>Built the Alteryx XML parser, designed the AST transformation layer, and implemented Python code generation for core Alteryx tool types.</span>
+            <div class="proj-stack-light">
+              <span>React</span><span>Node.js</span><span>Express.js</span><span>MySQL</span>
             </div>
-            <ul class="project-features">
-              <li>Automated Alteryx workflow XML parsing</li>
-              <li>AST-based code translation engine</li>
-              <li>Python script generation with pandas &amp; numpy equivalents</li>
-              <li>Validation layer for translated code correctness</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View QiBR QGate on GitHub">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-              <span class="project-link-unavailable" title="Live deployment not available">
-                <i class="fas fa-external-link-alt"></i> Demo N/A
-              </span>
+            <div class="proj-footer">
+              <div class="proj-links">
+                <a href="https://github.com/somasris" target="_blank" rel="noopener" class="proj-link-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+              </div>
+              <button class="proj-detail-trigger" data-project-modal="aire" type="button">Case Details <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
           </article>
 
-          <!-- Project 5 — AIRE -->
-          <article class="project-card" id="proj-aire">
-            <div class="project-header">
-              <div class="project-icon"><i class="fas fa-id-card"></i></div>
-              <div class="project-stack-mini">
-                <span>React</span><span>Node.js</span><span>MySQL</span><span>Express.js</span>
+          <!-- 07. CampusCare -->
+          <article class="proj-card proj-card--span-7 reveal" id="proj-campuscare">
+            <div>
+              <div class="proj-top">
+                <span class="proj-num">07 // CAMPUS OPERATIONS</span>
+                <span class="proj-domain-tag">Service Desk</span>
               </div>
+              <h3 class="proj-title">CampusCare — Campus Service Management Platform</h3>
+              <p class="proj-desc">
+                A digital service desk for campus administration enabling students to raise, track, and resolve multi-department service requests — from facilities maintenance to IT support — with real-time escalation workflows and admin analytics.
+              </p>
             </div>
-            <h3 class="project-title">AIRE — APAAR ID-Based Student Data Management</h3>
-            <p class="project-desc">
-              A centralised academic data management platform leveraging APAAR (Academic Bank of Credits)
-              IDs for unified student identity. Streamlines enrollment, credit tracking, and inter-institution
-              academic record sharing with government-linked student identifiers.
-            </p>
-            <div class="project-contribution">
-              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
-              <span>Designed the full-stack architecture, built the React frontend for student and admin portals, and implemented the backend API and MySQL schema for APAAR ID integration.</span>
+            <div class="proj-stack-light">
+              <span>React</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span>
             </div>
-            <ul class="project-features">
-              <li>APAAR ID-linked student academic record management</li>
-              <li>Credit accumulation tracking across institutions</li>
-              <li>Secure admin and student portal interfaces</li>
-              <li>Bulk enrollment and report generation</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View AIRE on GitHub">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-              <span class="project-link-unavailable" title="Live deployment not available">
-                <i class="fas fa-external-link-alt"></i> Demo N/A
-              </span>
-            </div>
-          </article>
-
-          <!-- Project 6 — CampusCare -->
-          <article class="project-card" id="proj-campuscare">
-            <div class="project-header">
-              <div class="project-icon"><i class="fas fa-university"></i></div>
-              <div class="project-stack-mini">
-                <span>React</span><span>Node.js</span><span>PostgreSQL</span><span>Express.js</span>
+            <div class="proj-footer">
+              <div class="proj-links">
+                <a href="https://github.com/somasris" target="_blank" rel="noopener" class="proj-link-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
               </div>
-            </div>
-            <h3 class="project-title">CampusCare — Campus Service Management Platform</h3>
-            <p class="project-desc">
-              A digital service desk for campus administration, enabling students to raise, track, and
-              resolve service requests across departments — from facilities maintenance to IT support —
-              through a unified web interface.
-            </p>
-            <div class="project-contribution">
-              <strong><i class="fas fa-user-cog"></i> My Contribution:</strong>
-              <span>Built the full-stack application including the student request portal, admin triage interface, real-time notification system, and PostgreSQL-backed service tracking.</span>
-            </div>
-            <ul class="project-features">
-              <li>Multi-department service request creation and tracking</li>
-              <li>Real-time status notifications and escalation workflows</li>
-              <li>Admin dashboard with analytics and resolution metrics</li>
-              <li>Role-based access for students, staff, and admins</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://github.com/Somasri2506" target="_blank" rel="noopener" class="project-link github-link" aria-label="View CampusCare on GitHub">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-              <span class="project-link-unavailable" title="Live deployment not available">
-                <i class="fas fa-external-link-alt"></i> Demo N/A
-              </span>
+              <button class="proj-detail-trigger" data-project-modal="campuscare" type="button">Case Details <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
           </article>
 
@@ -427,217 +611,226 @@
       </div>
     </section>
 
-    <!-- ═══ EXPERIENCE & ACHIEVEMENTS ═══ -->
-    <section id="experience" class="section" aria-labelledby="experience-heading">
+    <!-- ═══ 5. EXPERIENCE & ACHIEVEMENTS (DARK TIMELINE) ═══ -->
+    <section id="experience" class="section section--dark-alt bg-grid-dark" aria-labelledby="experience-heading">
       <div class="container">
-        <h2 id="experience-heading" class="section-title">Experience &amp; Achievements</h2>
-        <p class="section-sub">Hackathons, internships, and technical contributions.</p>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 // Experience &amp; Milestones</span>
+          <h2 id="experience-heading" class="section-title">Internships, Hackathons &amp; Engineering Impact</h2>
+          <p class="section-sub">A verified record of active roles, completed internship engineering, and competitive hackathon achievements.</p>
+        </div>
 
-        <div class="experience-grid">
-
-          <article class="exp-card exp-card--achievement">
-            <div class="exp-icon"><i class="fas fa-industry"></i></div>
-            <div class="exp-body">
-              <div class="exp-meta">
-                <span class="exp-tag tag--internship">Internship Project</span>
-              </div>
-              <h3>FoodFactoryERP — Full-Stack Software Engineering</h3>
-              <p class="exp-org">Centre for Digital Infrastructure, NIT Tiruchirappalli</p>
-              <p class="exp-desc">
-                Designed and built an enterprise-grade food manufacturing ERP platform as an individual
-                internship project (109 Prisma models, 20 backend modules, transactional Sales-to-Cash,
-                FEFO inventory, BOM production, RBAC, and Level-3 offline PWA sync).
-              </p>
+        <div class="timeline">
+          <article class="timeline-item timeline-item--active reveal">
+            <div class="timeline-head">
+              <span class="timeline-badge badge--active">Active Internship</span>
             </div>
+            <h3 class="timeline-title">AI Intern</h3>
+            <p class="timeline-org">FlyRank AI</p>
+            <p class="timeline-desc">
+              Contributing to applied AI engineering and intelligent web application workflows as an active AI Intern.
+            </p>
           </article>
 
-          <article class="exp-card exp-card--achievement">
-            <div class="exp-icon"><i class="fas fa-trophy"></i></div>
-            <div class="exp-body">
-              <div class="exp-meta">
-                <span class="exp-tag tag--hackathon">Hackathon</span>
-              </div>
-              <h3>REVIVE AI — FinTech Revenue Recovery Agent</h3>
-              <p class="exp-org">Hackathon Project</p>
-              <p class="exp-desc">
-                Developed an AI-powered FinTech agent for revenue recovery. The project was selected
-                as a finalist, demonstrating the team's ability to design and prototype production-grade
-                AI applications under competition conditions.
-              </p>
+          <article class="timeline-item reveal">
+            <div class="timeline-head">
+              <span class="timeline-badge badge--completed">Completed Internship Project</span>
             </div>
+            <h3 class="timeline-title">FoodFactoryERP — Full-Stack Software Engineering</h3>
+            <p class="timeline-org">Centre for Digital Infrastructure, NIT Tiruchirappalli</p>
+            <p class="timeline-desc">
+              Architected and built an enterprise-grade food manufacturing ERP platform (214 commits, 109 Prisma models, 20 backend API modules, transactional Sales-to-Cash, FEFO inventory, BOM production, RBAC, and Level-3 offline PWA sync).
+            </p>
           </article>
 
-          <article class="exp-card exp-card--achievement">
-            <div class="exp-icon"><i class="fas fa-award"></i></div>
-            <div class="exp-body">
-              <div class="exp-meta">
-                <span class="exp-tag tag--hackathon">Hackathon</span>
-              </div>
-              <h3>PrivaSight — Privacy-Preserving Healthcare ML</h3>
-              <p class="exp-org">Hackathon Project</p>
-              <p class="exp-desc">
-                Built a privacy-preserving machine learning framework for healthcare. Applied differential
-                privacy techniques and federated learning to deliver a technically rigorous solution
-                for real-world healthcare data challenges.
-              </p>
+          <article class="timeline-item reveal">
+            <div class="timeline-head">
+              <span class="timeline-badge badge--finalist">Hackathon Finalist</span>
             </div>
+            <h3 class="timeline-title">PrivaSight — Privacy-Preserving Healthcare ML</h3>
+            <p class="timeline-org">Hackathon Finalist Achievement</p>
+            <p class="timeline-desc">
+              Recognized as a finalist for building a privacy-preserving healthcare machine learning framework combining differential privacy and federated learning to protect sensitive patient data.
+            </p>
           </article>
 
-          <article class="exp-card exp-card--achievement">
-            <div class="exp-icon"><i class="fas fa-code"></i></div>
-            <div class="exp-body">
-              <div class="exp-meta">
-                <span class="exp-tag tag--project">Project</span>
-              </div>
-              <h3>QiBR QGate — Alteryx-to-Python Converter</h3>
-              <p class="exp-org">Technical Project</p>
-              <p class="exp-desc">
-                Independently designed and built a code translation engine that converts Alteryx workflows
-                to Python scripts using AST-based transformation, addressing a real data engineering
-                migration problem.
-              </p>
+          <article class="timeline-item reveal">
+            <div class="timeline-head">
+              <span class="timeline-badge badge--finalist">Hackathon Finalist</span>
             </div>
+            <h3 class="timeline-title">REVIVE AI — FinTech Revenue Recovery Agent</h3>
+            <p class="timeline-org">Hackathon Finalist Achievement</p>
+            <p class="timeline-desc">
+              Selected as a finalist for designing and prototyping an AI-powered FinTech agent that predicts churn patterns and surfaces automated revenue recovery workflows.
+            </p>
           </article>
 
-          <article class="exp-card exp-card--achievement">
-            <div class="exp-icon"><i class="fas fa-university"></i></div>
-            <div class="exp-body">
-              <div class="exp-meta">
-                <span class="exp-tag tag--project">Academic Project</span>
-              </div>
-              <h3>AIRE — APAAR ID Student Data Platform</h3>
-              <p class="exp-org">Bannari Amman Institute of Technology</p>
-              <p class="exp-desc">
-                Full-stack academic data management platform built as a comprehensive engineering project,
-                integrating government-linked APAAR student identifiers with an institutional credit
-                tracking system.
-              </p>
+          <article class="timeline-item reveal">
+            <div class="timeline-head">
+              <span class="timeline-badge badge--project">Technical Project</span>
             </div>
+            <h3 class="timeline-title">QiBR QGate — Alteryx-to-Python Converter</h3>
+            <p class="timeline-org">Independent Engineering Project</p>
+            <p class="timeline-desc">
+              Built an AST-based code translation engine converting Alteryx XML workflow definitions into executable Python scripts to accelerate data engineering migrations.
+            </p>
           </article>
 
+          <article class="timeline-item reveal">
+            <div class="timeline-head">
+              <span class="timeline-badge badge--project">Academic Project</span>
+            </div>
+            <h3 class="timeline-title">AIRE — APAAR ID Student Data Platform</h3>
+            <p class="timeline-org">Bannari Amman Institute of Technology</p>
+            <p class="timeline-desc">
+              Engineered a full-stack academic data management platform integrating government-linked APAAR student identifiers with institutional credit tracking.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ═══ EDUCATION ═══ -->
-    <section id="education" class="section" aria-labelledby="education-heading">
+    <!-- ═══ 6. EDUCATION (LIGHT EDITORIAL) ═══ -->
+    <section id="education" class="section section--light bg-grid-light" aria-labelledby="education-heading">
       <div class="container">
-        <h2 id="education-heading" class="section-title">Education</h2>
-        <p class="section-sub">Academic background and qualifications.</p>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 // Academic Foundation</span>
+          <h2 id="education-heading" class="section-title">Education &amp; Academic Profile</h2>
+          <p class="section-sub">Strong computer science and information technology fundamentals backed by consistent academic performance.</p>
+        </div>
 
-        <div class="education-timeline">
-
-          <article class="edu-card edu-card--active">
-            <div class="edu-year">2025 – 2029</div>
-            <div class="edu-body">
-              <div class="edu-logo-wrap">
-                <img src="bit.jpeg" alt="Bannari Amman Institute of Technology logo" class="edu-logo" width="52" height="52" onerror="this.style.display='none'">
-              </div>
-              <div class="edu-info">
-                <h3>B.Tech — Information Technology</h3>
-                <p class="edu-institute">
-                  <a href="https://www.bitsathy.ac.in/" target="_blank" rel="noopener">
-                    Bannari Amman Institute of Technology
+        <div class="edu-grid">
+          <article class="edu-primary-card reveal">
+            <div>
+              <div class="edu-primary-top">
+                <img src="bit.jpeg" alt="Bannari Amman Institute of Technology logo" class="edu-logo-box" width="64" height="64" onerror="this.style.display='none'" />
+                <div>
+                  <span class="edu-year-pill">2025 – 2029 · Current</span>
+                  <h3>B.Tech — Information Technology</h3>
+                  <a class="edu-school-link" href="https://www.bitsathy.ac.in/" target="_blank" rel="noopener">
+                    Bannari Amman Institute of Technology, Sathyamangalam
                   </a>
-                </p>
-                <p class="edu-detail">
-                  <span class="edu-badge"><i class="fas fa-star"></i> CGPA: 8.73</span>
-                  <span class="edu-badge"><i class="fas fa-map-marker-alt"></i> Sathyamangalam, Tamil Nadu</span>
-                </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="edu-stats-row">
+              <div class="edu-stat-box">
+                <span>Latest Verified CGPA</span>
+                <strong>8.73</strong>
+              </div>
+              <div class="edu-stat-box">
+                <span>Program</span>
+                <strong>B.Tech IT</strong>
+              </div>
+              <div class="edu-stat-box">
+                <span>Cohort</span>
+                <strong>2025–2029</strong>
               </div>
             </div>
           </article>
 
-          <article class="edu-card">
-            <div class="edu-year">2024 – 2025</div>
-            <div class="edu-body">
-              <div class="edu-logo-wrap">
-                <img src="sghss.jpeg" alt="Shri Ganga Higher Secondary School logo" class="edu-logo" width="52" height="52" onerror="this.style.display='none'">
+          <div class="edu-secondary-stack reveal">
+            <article class="edu-secondary-card">
+              <img src="sghss.jpeg" alt="Shri Ganga Higher Secondary School logo" width="50" height="50" onerror="this.style.display='none'" />
+              <div>
+                <h4>Higher Secondary — 12th</h4>
+                <p>Shri Ganga Higher Secondary School (2024 – 2025)</p>
+                <span class="edu-score-tag">Score: 95%</span>
               </div>
-              <div class="edu-info">
-                <h3>Higher Secondary — 12th</h3>
-                <p class="edu-institute">Shri Ganga Higher Secondary School</p>
-                <p class="edu-detail">
-                  <span class="edu-badge"><i class="fas fa-percent"></i> 95%</span>
-                </p>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="edu-card">
-            <div class="edu-year">2022 – 2023</div>
-            <div class="edu-body">
-              <div class="edu-logo-wrap">
-                <img src="sgm.jpeg" alt="Shri Ganga Matriculation School logo" class="edu-logo" width="52" height="52" onerror="this.style.display='none'">
+            <article class="edu-secondary-card">
+              <img src="sgm.jpeg" alt="Shri Ganga Matriculation School logo" width="50" height="50" onerror="this.style.display='none'" />
+              <div>
+                <h4>Secondary — 10th</h4>
+                <p>Shri Ganga Matriculation School (2022 – 2023)</p>
+                <span class="edu-score-tag">Score: 98%</span>
               </div>
-              <div class="edu-info">
-                <h3>Secondary — 10th</h3>
-                <p class="edu-institute">Shri Ganga Matriculation School</p>
-                <p class="edu-detail">
-                  <span class="edu-badge"><i class="fas fa-percent"></i> 98%</span>
-                </p>
-              </div>
-            </div>
-          </article>
-
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══ CONTACT ═══ -->
-    <section id="contact" class="section" aria-labelledby="contact-heading">
+    <!-- ═══ 7. CONTACT (DARK CLOSING) ═══ -->
+    <section id="contact" class="section section--dark bg-grid-dark" aria-labelledby="contact-heading">
       <div class="container">
-        <h2 id="contact-heading" class="section-title">Get In Touch</h2>
-        <p class="section-sub">Open to internship opportunities, collaborations, and project discussions.</p>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 // Get In Touch</span>
+          <h2 id="contact-heading" class="section-title">Let's build something impactful together.</h2>
+          <p class="section-sub">Open to software engineering internships, AI product collaborations, and full-stack development opportunities.</p>
+        </div>
 
         <div class="contact-grid">
-          <div class="contact-links-block">
-            <a class="contact-item" href="mailto:somasri7300@gmail.com" aria-label="Send email to Somasri">
-              <span class="contact-icon"><i class="fas fa-envelope"></i></span>
-              <div>
-                <strong>Email</strong>
-                <span>somasri7300@gmail.com</span>
+          <div class="contact-cards reveal">
+            <a class="contact-card-link" href="mailto:somasri7300@gmail.com">
+              <div class="contact-card-left">
+                <span class="contact-icon-box"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                <div>
+                  <strong>Email</strong>
+                  <span>somasri7300@gmail.com</span>
+                </div>
               </div>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
-            <a class="contact-item" href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener" aria-label="Somasri on LinkedIn">
-              <span class="contact-icon"><i class="fab fa-linkedin"></i></span>
-              <div>
-                <strong>LinkedIn</strong>
-                <span>linkedin.com/in/somasris</span>
+
+            <a class="contact-card-link" href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener">
+              <div class="contact-card-left">
+                <span class="contact-icon-box"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span>
+                <div>
+                  <strong>LinkedIn</strong>
+                  <span>linkedin.com/in/somasris</span>
+                </div>
               </div>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
-            <a class="contact-item" href="https://github.com/Somasri2506" target="_blank" rel="noopener" aria-label="Somasri on GitHub">
-              <span class="contact-icon"><i class="fab fa-github"></i></span>
-              <div>
-                <strong>GitHub</strong>
-                <span>github.com/Somasri2506</span>
+
+            <a class="contact-card-link" href="https://github.com/somasris" target="_blank" rel="noopener">
+              <div class="contact-card-left">
+                <span class="contact-icon-box"><i class="fab fa-github" aria-hidden="true"></i></span>
+                <div>
+                  <strong>GitHub</strong>
+                  <span>github.com/somasris</span>
+                </div>
               </div>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
-            <a class="contact-item" href="tel:+917667670807" aria-label="Call Somasri">
-              <span class="contact-icon"><i class="fas fa-phone"></i></span>
-              <div>
-                <strong>Phone</strong>
-                <span>+91 76676 70807</span>
+
+            <a class="contact-card-link" href="tel:+917667670807">
+              <div class="contact-card-left">
+                <span class="contact-icon-box"><i class="fas fa-phone" aria-hidden="true"></i></span>
+                <div>
+                  <strong>Phone</strong>
+                  <span>+91 76676 70807</span>
+                </div>
               </div>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
           </div>
 
-          <form class="contact-form" id="contact-form" novalidate>
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" placeholder="Your name" required autocomplete="name">
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" placeholder="your@email.com" required autocomplete="email">
+          <form class="contact-form-card reveal" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" required autocomplete="email" />
+              </div>
             </div>
             <div class="form-group">
               <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" placeholder="Tell me about the opportunity or project..." required></textarea>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about the role, project, or collaboration..." required></textarea>
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn primary"><i class="fas fa-paper-plane"></i> Send Message</button>
-              <a class="btn ghost" href="mailto:somasri7300@gmail.com"><i class="fas fa-envelope"></i> Email Directly</a>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
+              </button>
+              <a class="btn btn-secondary" href="mailto:somasri7300@gmail.com">
+                <i class="fas fa-envelope" aria-hidden="true"></i> Email Directly
+              </a>
             </div>
             <p class="form-note" id="form-status" aria-live="polite"></p>
           </form>
@@ -650,90 +843,39 @@
   <!-- ═══ FOOTER ═══ -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-note">
-        &copy; 2026 Somasri S &mdash; Built with HTML, CSS &amp; JavaScript
-        &nbsp;·&nbsp;
-        <a href="https://github.com/Somasri2506" target="_blank" rel="noopener">GitHub</a>
-        &nbsp;·&nbsp;
+      <p class="footer-copy">&copy; 2026 Somasri S. Engineered with semantic HTML, CSS &amp; JavaScript.</p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="foodfactory-erp.html">FoodFactoryERP Case Study</a>
+        <a href="https://github.com/somasris" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/somasris/" target="_blank" rel="noopener">LinkedIn</a>
-      </p>
-      <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></a>
+        <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up" aria-hidden="true"></i></a>
+      </div>
     </div>
   </footer>
 
-  <script>
-    /* ── Nav toggle ── */
-    const navToggle = document.getElementById('nav-toggle');
-    const primaryNav = document.getElementById('primary-nav');
-    navToggle.addEventListener('click', () => {
-      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!expanded));
-      primaryNav.classList.toggle('open');
-    });
+  <!-- ═══ PROJECT CASE STUDY MODAL ═══ -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close project details">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <p class="modal-eyebrow" id="modal-eyebrow"></p>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="timeline-desc" id="modal-summary"></p>
 
-    /* Close nav when a link is clicked (mobile) */
-    primaryNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        primaryNav.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+      <p class="modal-section-label">Engineering Contribution</p>
+      <p class="timeline-desc" id="modal-contribution"></p>
 
-    /* ── Active nav highlight on scroll ── */
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.primary-nav a[href^="#"]');
-    function setActiveNav() {
-      let current = '';
-      sections.forEach(sec => {
-        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
-      });
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-      });
-    }
-    window.addEventListener('scroll', setActiveNav, { passive: true });
-    setActiveNav();
+      <p class="modal-section-label">Key Capabilities</p>
+      <ul class="modal-list" id="modal-features"></ul>
 
-    /* ── Scroll-reveal animation ── */
-    const revealEls = document.querySelectorAll('.project-card, .exp-card, .edu-card, .skill-category, .contact-item');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    revealEls.forEach(el => observer.observe(el));
+      <p class="modal-section-label">Technology Stack</p>
+      <div class="flagship-stack" id="modal-stack"></div>
+    </div>
+  </div>
 
-    /* ── Contact form handler ── */
-    const form = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = form.name.value.trim();
-        const email = form.email.value.trim();
-        const message = form.message.value.trim();
-        if (!name || !email || !message) {
-          formStatus.textContent = 'Please fill in all fields.';
-          formStatus.className = 'form-note error';
-          return;
-        }
-        /* Fallback: open mailto with prefilled content */
-        const subject = encodeURIComponent('Portfolio Enquiry from ' + name);
-        const body = encodeURIComponent('From: ' + name + '\nEmail: ' + email + '\n\n' + message);
-        window.location.href = 'mailto:somasri7300@gmail.com?subject=' + subject + '&body=' + body;
-        formStatus.textContent = 'Opening your email client…';
-        formStatus.className = 'form-note success';
-      });
-    }
-
-    /* ── Header scroll shadow ── */
-    const header = document.querySelector('.site-header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 10);
-    }, { passive: true });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

@@ -6,20 +6,23 @@
   <meta name="description" content="FoodFactoryERP Case Study — Full-stack, offline-capable Enterprise Resource Planning platform for food manufacturing built by Somasri S." />
   <title>FoodFactoryERP — Technical Case Study | Somasri S</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- ═══ HEADER ═══ -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Somasri S — Back to Portfolio">
-        <img src="mee.jpg" alt="Somasri S" class="avatar" width="40" height="40">
+        <span class="brand-mark" aria-hidden="true">SS</span>
         <div class="brand-text">
-          <span class="name">Somasri S</span>
-          <span class="role">Full-Stack Developer</span>
+          <span class="brand-name">Somasri S</span>
+          <span class="brand-role">Full-Stack · AI Intern</span>
         </div>
       </a>
 
@@ -53,9 +56,9 @@
         <div class="case-hero-header">
           <img src="assets/foodfactory-symbol.svg" alt="FoodFactoryERP brand symbol" class="case-hero-logo" width="60" height="60">
           <div>
-            <div class="flagship-badges">
-              <span class="flagship-badge"><i class="fas fa-industry"></i> Technical Case Study</span>
-              <span class="flagship-context">Enterprise Resource Planning · Food Manufacturing</span>
+            <div class="flagship-top-meta">
+              <span class="flagship-pill"><i class="fas fa-industry"></i> Technical Case Study</span>
+              <span class="flagship-context-pill">Enterprise Resource Planning · Food Manufacturing</span>
             </div>
             <h1 class="case-title">FoodFactoryERP</h1>
           </div>
@@ -70,22 +73,22 @@
         </p>
 
         <div class="case-actions">
-          <a href="https://github.com/somasris/FoodFactoryERP" target="_blank" rel="noopener" class="btn primary">
+          <a href="https://github.com/somasris/FoodFactoryERP" target="_blank" rel="noopener" class="btn btn-primary">
             <i class="fab fa-github"></i> View Repository
           </a>
           <span class="project-link-unavailable" title="No public live deployment URL">
             <i class="fas fa-external-link-alt"></i> Live Demo N/A (Local / Private Infra)
           </span>
-          <a href="index.html#contact" class="btn ghost">
+          <a href="index.html#contact" class="btn btn-secondary">
             <i class="fas fa-envelope"></i> Discuss This Project
           </a>
         </div>
 
         <div class="flagship-metrics" style="margin-bottom: 24px;" aria-label="Verified repository metrics">
-          <div class="flagship-metric"><strong>109</strong><span>Prisma Models (61 Enums)</span></div>
-          <div class="flagship-metric"><strong>20</strong><span>Backend API Modules</span></div>
-          <div class="flagship-metric"><strong>27</strong><span>PostgreSQL Migrations</span></div>
-          <div class="flagship-metric"><strong>157 / 157</strong><span>Web Tests Passing</span></div>
+          <div class="metric-box"><strong>109</strong><span>Prisma Models (61 Enums)</span></div>
+          <div class="metric-box"><strong>20</strong><span>Backend API Modules</span></div>
+          <div class="metric-box"><strong>27</strong><span>PostgreSQL Migrations</span></div>
+          <div class="metric-box"><strong>157 / 157</strong><span>Web Tests Passing</span></div>
         </div>
 
         <nav class="case-toc" aria-label="Case study sections">
@@ -577,7 +580,7 @@
   <!-- ═══ FOOTER ═══ -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-note">
+      <p class="footer-copy">
         &copy; 2026 Somasri S &mdash; <a href="index.html">Back to Portfolio</a>
         &nbsp;·&nbsp;
         <a href="https://github.com/somasris/FoodFactoryERP" target="_blank" rel="noopener">FoodFactoryERP GitHub</a>
@@ -586,24 +589,6 @@
     </div>
   </footer>
 
-  <script>
-    const navToggle = document.getElementById('nav-toggle');
-    const primaryNav = document.getElementById('primary-nav');
-    navToggle.addEventListener('click', () => {
-      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!expanded));
-      primaryNav.classList.toggle('open');
-    });
-    primaryNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        primaryNav.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-    const header = document.querySelector('.site-header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 10);
-    }, { passive: true });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

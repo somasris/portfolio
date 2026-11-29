@@ -20,6 +20,187 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ── 0b. Global Interactive Atmosphere Canvas (Particles, Network, Light Trails, Section-Aware Palette) ── */
+  const atmoCanvas = document.getElementById('atmosphere-canvas');
+  if (atmoCanvas && !prefersReducedMotion) {
+    const ctx = atmoCanvas.getContext('2d');
+    const isMobile = window.innerWidth < 768;
+    let width = 0, height = 0;
+    let pointer = { x: null, y: null };
+    let isTabVisible = !document.hidden;
+    let scrollFactor = 0;
+
+    const sectionPalettes = {
+      home: [56, 189, 248],         // Sky Cyan
+      about: [99, 102, 241],        // Indigo
+      skills: [56, 189, 248],       // Cyan Constellation
+      projects: [52, 211, 153],     // Emerald Tech
+      achievements: [251, 191, 36], // Warm Gold Accent
+      education: [56, 189, 248],    // Sky
+      contact: [52, 211, 153]       // Emerald Closing
+    };
+    let currentRgb = [56, 189, 248];
+    let targetRgb = [56, 189, 248];
+
+    const particleCount = isMobile ? 22 : 52;
+    const particles = [];
+    const trails = [];
+
+    function resizeAtmo() {
+      width = atmoCanvas.width = window.innerWidth;
+      height = atmoCanvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles.length = 0;
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: Math.random() * 1.8 + 0.8,
+          alpha: Math.random() * 0.45 + 0.2,
+          depth: Math.random() * 0.6 + 0.4
+        });
+      }
+    }
+
+    function spawnTrail() {
+      if (isMobile || trails.length >= 2) return;
+      const fromLeft = Math.random() > 0.5;
+      trails.push({
+        x: fromLeft ? -80 : width + 80,
+        y: Math.random() * height * 0.85,
+        vx: (fromLeft ? 1 : -1) * (Math.random() * 1.1 + 0.9),
+        vy: (Math.random() - 0.5) * 0.45,
+        len: Math.random() * 90 + 70,
+        life: 0,
+        maxLife: 240
+      });
+    }
+
+    resizeAtmo();
+    initParticles();
+    window.addEventListener('resize', () => {
+      resizeAtmo();
+      initParticles();
+    });
+
+    if (isFinePointer) {
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+      document.addEventListener('mouseleave', () => {
+        pointer.x = null;
+        pointer.y = null;
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      isTabVisible = !document.hidden;
+    });
+
+    window.addEventListener('scroll', () => {
+      scrollFactor = window.scrollY * 0.04;
+      const secs = document.querySelectorAll('main section[id]');
+      let activeId = 'home';
+      secs.forEach(s => {
+        if (window.scrollY >= s.offsetTop - window.innerHeight * 0.45) {
+          activeId = s.id;
+        }
+      });
+      if (sectionPalettes[activeId]) targetRgb = sectionPalettes[activeId];
+    }, { passive: true });
+
+    function renderAtmo() {
+      if (isTabVisible && ctx) {
+        ctx.clearRect(0, 0, width, height);
+
+        // Smoothly lerp section-aware RGB accent
+        for (let c = 0; c < 3; c++) {
+          currentRgb[c] += (targetRgb[c] - currentRgb[c]) * 0.03;
+        }
+        const [r, g, b] = currentRgb.map(Math.round);
+
+        // Occasional glowing light trails
+        if (Math.random() < 0.008) spawnTrail();
+        for (let t = trails.length - 1; t >= 0; t--) {
+          const tr = trails[t];
+          tr.x += tr.vx;
+          tr.y += tr.vy;
+          tr.life++;
+          const fade = Math.sin((tr.life / tr.maxLife) * Math.PI);
+          const grad = ctx.createLinearGradient(tr.x, tr.y, tr.x - tr.vx * tr.len * 0.6, tr.y - tr.vy * tr.len * 0.6);
+          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(0.32 * fade).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+          ctx.beginPath();
+          ctx.moveTo(tr.x, tr.y);
+          ctx.lineTo(tr.x - tr.vx * tr.len * 0.6, tr.y - tr.vy * tr.len * 0.6);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          if (tr.life >= tr.maxLife) trails.splice(t, 1);
+        }
+
+        // Particles + network lines
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          const drawY = (p.y - (scrollFactor * p.depth)) % height;
+          const py = drawY < 0 ? drawY + height : drawY;
+
+          // Subtle mouse repulsion/attraction
+          if (pointer.x !== null && !isMobile) {
+            const mdx = pointer.x - p.x;
+            const mdy = pointer.y - py;
+            const mDist = Math.hypot(mdx, mdy);
+            if (mDist < 175 && mDist > 1) {
+              p.x += (mdx / mDist) * 0.14;
+              p.y += (mdy / mDist) * 0.14;
+              ctx.beginPath();
+              ctx.moveTo(p.x, py);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${((1 - mDist / 175) * 0.22).toFixed(3)})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, py, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${p.alpha})`;
+          ctx.fill();
+
+          const maxLink = isMobile ? 95 : 135;
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const qDrawY = (q.y - (scrollFactor * q.depth)) % height;
+            const qy = qDrawY < 0 ? qDrawY + height : qDrawY;
+            const dist = Math.hypot(p.x - q.x, py - qy);
+            if (dist < maxLink) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, py);
+              ctx.lineTo(q.x, qy);
+              ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${((1 - dist / maxLink) * 0.13).toFixed(3)})`;
+              ctx.lineWidth = 0.85;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(renderAtmo);
+    }
+    requestAnimationFrame(renderAtmo);
+  }
+
   /* ── 1. Mobile Navigation ── */
   const navToggle = document.getElementById('nav-toggle');
   const primaryNav = document.getElementById('primary-nav');

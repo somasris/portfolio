@@ -219,6 +219,24 @@ main, .site-footer {
 .section--alt {
   background: rgba(10, 16, 29, 0.62);
 }
+#projects::before,
+#achievements::before,
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+#projects::before {
+  background: radial-gradient(620px circle at 20% 22%, rgba(56, 189, 248, 0.08), transparent 70%);
+}
+#achievements::before {
+  background: radial-gradient(560px circle at 78% 35%, rgba(251, 191, 36, 0.06), transparent 70%);
+}
+#contact::before {
+  background: radial-gradient(640px circle at 50% 85%, rgba(52, 211, 153, 0.08), transparent 70%);
+}
 
 .section-header {
   display: flex;
@@ -1722,6 +1740,10 @@ main, .site-footer {
 }
 
 @media (max-width: 768px) {
+  .aurora-wave {
+    filter: blur(54px);
+    opacity: 0.34;
+  }
   .section { padding: 68px 0; }
   .nav-toggle { display: grid; }
   .header-cta { display: none; }
@@ -1761,4 +1783,6 @@ main, .site-footer {
     scroll-behavior: auto !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .aurora-wave { animation: none !important; }
+  .atmosphere-canvas { display: none; }
 }
